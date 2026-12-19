@@ -221,6 +221,11 @@ public class FastCheckTest {
             final RadioButton thirty = a.findViewById(R.id.set_seg_30), minute = a.findViewById(R.id.set_seg_60);
             assertTrue("5 s is offered", five.getVisibility() == View.VISIBLE);
 
+            // a known start: the screen may be one opened earlier with another length checked
+            StudioTest.click(thirty);
+            assertTrue("30 s chosen", await(() -> Prefs.segmentSeconds(app) == 30, 2000));
+            assertTrue("no warning at 30 s", await(() -> warning.getVisibility() == View.GONE, 2000));
+
             StudioTest.click(five);
             assertTrue("5 s chosen", await(() -> Prefs.segmentSeconds(app) == 5, 2000));
             assertTrue("the warning shows", await(() -> warning.getVisibility() == View.VISIBLE, 2000));
