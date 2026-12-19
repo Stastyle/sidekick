@@ -27,7 +27,7 @@
     <string name='empty_insights_body'>כל מקטע בשיחה מנותח כשהוא מסתיים: נקודות מפתח, משימות ובדיקת עובדות.</string>
     <string name='insights_off_body'>עיבוד המקטעים כבוי בהגדרות.</string>
     <string name='banner_key_title'>הוסף מפתח Gemini API</string>
-    <string name='banner_key_body'>Smart Live עובד עם המפתח שלך מ-Google AI Studio.</string>
+    <string name='banner_key_body'>Sidekick עובד עם המפתח שלך מ-Google AI Studio.</string>
     <string name='banner_key_action'>להגדרות</string>
     <string name='banner_error_title'>ההקלטה נעצרה</string>
     <string name='stop_title'>לסיים את הישיבה?</string>
@@ -121,10 +121,10 @@
     <string name='sw_keep_on'>מסך דולק בזמן הקלטה</string>
     <string name='sec_privacy'>לאן הנתונים נשלחים</string>
     <string name='privacy_body'>האודיו משודר ל-Gemini Live API של Google לצורך תמלול, וטקסט התמלול נשלח ל-Gemini API לניתוח ולבדיקת עובדות. שום דבר לא נשלח למקום אחר. הישיבות נשמרות במכשיר הזה בלבד.</string>
-    <string name='about_version'>Smart Live v%1$s · בנייה %2$d</string>
+    <string name='about_version'>Sidekick v%1$s · בנייה %2$d</string>
 
     <string name='notif_channel'>הקלטה</string>
-    <string name='notif_title'>Smart Live מקליט</string>
+    <string name='notif_title'>Sidekick מקליט</string>
     <string name='notif_text'>הקש לפתיחת התמלול החי</string>
     <string name='notif_finishing'>מסיים את הישיבה…</string>
     <string name='notif_stop'>סיים ישיבה</string>

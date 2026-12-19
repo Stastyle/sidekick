@@ -1,5 +1,15 @@
 # Release notes
 
+Version format: v1.xx.yy, where xx is the pull request number and yy the commit number within it.
+
+## Sidekick v1.01.01 (build 14)
+- Renamed Smart Live to **Sidekick**, with a new package: `com.stastyle.sidekick`. It installs as a new app next to the old one; meetings and settings are not carried over.
+- Source moved out of Touchless Studio into the public GitHub repo Stastyle/sidekick.
+- Recording notification, about screen and key banner say Sidekick; log tag `Sidekick`.
+- No other change to behaviour, screens or features.
+
+# Smart Live (Touchless Studio, before the rename)
+
 ## v1.01.02
 - Fact check: when Google Search grounding is refused for the API key (free-tier keys answer HTTP 429 to requests that use it), the claims are now checked from the model's own knowledge instead of ending as "The fact check did not finish". The card says that the verdicts have no sources, and why.
 - After a refusal, search is left alone for 10 minutes so every part of the meeting is not delayed by a request that fails first.

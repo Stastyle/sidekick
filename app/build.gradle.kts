@@ -3,16 +3,16 @@ plugins {
 }
 
 android {
-    namespace = "com.touchless.studio.smartlive876a19"
+    namespace = "com.stastyle.sidekick"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.touchless.studio.smartlive876a19"
+        applicationId = "com.stastyle.sidekick"
         minSdk = 26
         targetSdk = 35
-        versionCode = 13
-        versionName = "1.01.02"
-        testInstrumentationRunner = "com.touchless.studio.smartlive876a19.test.StudioTestRunner"
+        versionCode = 14
+        versionName = "1.01.01"
+        testInstrumentationRunner = "com.stastyle.sidekick.test.StudioTestRunner"
     }
 
     compileOptions {

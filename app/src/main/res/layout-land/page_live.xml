@@ -68,7 +68,7 @@
                         android:text='@string/timer_zero'
                         android:textDirection='ltr'
                         android:textSize='32sp' />
-                    <com.touchless.studio.smartlive876a19.WaveView
+                    <com.stastyle.sidekick.WaveView
                         android:id='@+id/live_wave'
                         android:layout_width='0dp'
                         android:layout_height='36dp'

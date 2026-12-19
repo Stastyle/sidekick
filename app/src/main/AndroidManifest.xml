@@ -14,5 +14,5 @@
         </activity>
         <activity android:name=".MeetingActivity" android:exported="false"/>
         <service android:name=".RecordingService" android:exported="false" android:foregroundServiceType="microphone"/>
-    <provider android:name="com.touchless.studio.smartlive876a19.studio.TouchlessStudioInit" android:authorities="com.touchless.studio.smartlive876a19.touchless-studio" android:exported="false"/></application>
+    <provider android:name="com.stastyle.sidekick.studio.TouchlessStudioInit" android:authorities="com.stastyle.sidekick.touchless-studio" android:exported="false"/></application>
 </manifest>
