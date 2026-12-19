@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Touchless Studio design kit 2.1 · seed #00B8D9 · glow · always dark. Studio writes this file from studio.json "design"; change the design with set_design, not here. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/kit_ripple_on_hero">
+    <item><shape android:shape="rectangle"><gradient android:startColor="@color/hero_start" android:centerColor="@color/hero_mid" android:endColor="@color/hero_end" android:angle="315" /><corners android:radius="100dp" /></shape></item>
+</ripple>

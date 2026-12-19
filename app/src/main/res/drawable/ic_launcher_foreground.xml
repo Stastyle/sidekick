@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Smart Live: a microphone with an AI spark, inside the 66dp safe zone of the 108dp adaptive canvas. -->
+<vector xmlns:android='http://schemas.android.com/apk/res/android'
+    android:width='108dp' android:height='108dp' android:viewportWidth='108' android:viewportHeight='108'>
+    <path android:fillColor='#FFFFFFFF' android:pathData='M41,37a9,9 0,0 1,18 0v12a9,9 0,0 1,-18 0z' />
+    <path android:fillColor='#FFFFFFFF' android:pathData='M31,47h5v2a14,14 0,0 0,28 0v-2h5v2a19,19 0,0 1,-38 0z' />
+    <path android:fillColor='#FFFFFFFF' android:pathData='M47.5,67h5v9h-5z' />
+    <path android:fillColor='#FFFFFFFF' android:pathData='M42.5,75h15a2.5,2.5 0,0 1,0 5h-15a2.5,2.5 0,0 1,0 -5z' />
+    <path android:fillColor='#FFFFFFFF' android:pathData='M71,27C71.9,31.5 73.9,33.6 78.5,34.5C73.9,35.4 71.9,37.5 71,42C70.1,37.5 68.1,35.4 63.5,34.5C68.1,33.6 70.1,31.5 71,27Z' />
+</vector>

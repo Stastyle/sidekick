@@ -1,0 +1,330 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- One saved meeting: summary, insights with fact checks, transcript, and the audio. -->
+<LinearLayout xmlns:android='http://schemas.android.com/apk/res/android'
+    android:id='@+id/root'
+    android:layout_width='match_parent'
+    android:layout_height='match_parent'
+    android:orientation='vertical'>
+
+    <LinearLayout
+        android:layout_width='match_parent'
+        android:layout_height='wrap_content'
+        android:gravity='center_vertical'
+        android:minHeight='56dp'
+        android:orientation='horizontal'
+        android:paddingStart='@dimen/space_s'
+        android:paddingEnd='@dimen/space_s'>
+        <ImageButton
+            android:id='@+id/meeting_back'
+            android:layout_width='48dp'
+            android:layout_height='48dp'
+            android:contentDescription='@string/cd_back'
+            android:src='@drawable/kit_ic_back' />
+        <TextView
+            android:id='@+id/meeting_title'
+            style='@style/Text.Subtitle'
+            android:layout_width='0dp'
+            android:layout_height='wrap_content'
+            android:layout_marginStart='@dimen/space_xs'
+            android:layout_weight='1'
+            android:ellipsize='end'
+            android:maxLines='1' />
+        <ImageButton
+            android:id='@+id/meeting_share'
+            android:layout_width='48dp'
+            android:layout_height='48dp'
+            android:contentDescription='@string/cd_share'
+            android:src='@drawable/ic_share' />
+        <ImageButton
+            android:id='@+id/meeting_delete'
+            android:layout_width='48dp'
+            android:layout_height='48dp'
+            android:contentDescription='@string/delete'
+            android:src='@drawable/ic_delete' />
+    </LinearLayout>
+
+    <ScrollView
+        android:id='@+id/meeting_scroll'
+        android:layout_width='match_parent'
+        android:layout_height='0dp'
+        android:layout_weight='1'
+        android:clipToPadding='false'
+        android:scrollbars='none'>
+
+        <LinearLayout
+            android:id='@+id/meeting_content'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:layout_gravity='center_horizontal'
+            android:orientation='vertical'
+            android:paddingStart='@dimen/screen_padding'
+            android:paddingTop='@dimen/space_s'
+            android:paddingEnd='@dimen/screen_padding'
+            android:paddingBottom='@dimen/space_xl'>
+
+            <LinearLayout
+                android:id='@+id/meeting_hero'
+                style='@style/HeroCard'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:orientation='vertical'>
+                <TextView
+                    android:id='@+id/meeting_hero_meta'
+                    style='@style/Text.Caption'
+                    android:layout_width='wrap_content'
+                    android:layout_height='wrap_content'
+                    android:textColor='@color/on_hero' />
+                <TextView
+                    android:id='@+id/meeting_hero_title'
+                    style='@style/Text.Title'
+                    android:layout_width='match_parent'
+                    android:layout_height='wrap_content'
+                    android:layout_marginTop='@dimen/space_xs'
+                    android:textColor='@color/on_hero' />
+                <LinearLayout
+                    android:layout_width='wrap_content'
+                    android:layout_height='wrap_content'
+                    android:layout_marginTop='@dimen/space_m'
+                    android:orientation='horizontal'>
+                    <TextView
+                        android:id='@+id/meeting_stat_time'
+                        style='@style/Glass'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:fontFeatureSettings='tnum'
+                        android:textDirection='ltr' />
+                    <TextView
+                        android:id='@+id/meeting_stat_insights'
+                        style='@style/Glass'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:layout_marginStart='@dimen/space_s' />
+                    <TextView
+                        android:id='@+id/meeting_stat_checks'
+                        style='@style/Glass'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:layout_marginStart='@dimen/space_s' />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- The audio: time runs left to right in every language. -->
+            <LinearLayout
+                android:id='@+id/meeting_player'
+                style='@style/Card'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:gravity='center_vertical'
+                android:layoutDirection='ltr'
+                android:orientation='horizontal'
+                android:visibility='gone'>
+                <ImageButton
+                    android:id='@+id/meeting_play'
+                    style='@style/IconButton.Filled'
+                    android:layout_width='48dp'
+                    android:layout_height='48dp'
+                    android:contentDescription='@string/cd_play'
+                    android:src='@drawable/ic_play' />
+                <LinearLayout
+                    android:layout_width='0dp'
+                    android:layout_height='wrap_content'
+                    android:layout_marginLeft='12dp'
+                    android:layout_weight='1'
+                    android:orientation='vertical'>
+                    <SeekBar
+                        android:id='@+id/meeting_seek'
+                        style='@style/Slider.Physical'
+                        android:layout_width='match_parent'
+                        android:layout_height='32dp' />
+                    <LinearLayout
+                        android:layout_width='match_parent'
+                        android:layout_height='wrap_content'
+                        android:orientation='horizontal'
+                        android:paddingLeft='4dp'
+                        android:paddingRight='4dp'>
+                        <TextView
+                            android:id='@+id/meeting_pos'
+                            style='@style/Text.Caption'
+                            android:layout_width='0dp'
+                            android:layout_height='wrap_content'
+                            android:layout_weight='1'
+                            android:fontFeatureSettings='tnum'
+                            android:gravity='left'
+                            android:text='@string/timer_zero' />
+                        <TextView
+                            android:id='@+id/meeting_dur'
+                            style='@style/Text.Caption'
+                            android:layout_width='wrap_content'
+                            android:layout_height='wrap_content'
+                            android:fontFeatureSettings='tnum'
+                            android:text='@string/timer_zero' />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <RadioGroup
+                android:id='@+id/meeting_tabs'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:orientation='horizontal'>
+                <RadioButton
+                    android:id='@+id/meeting_tab_summary'
+                    style='@style/Segment.Start'
+                    android:layout_height='wrap_content'
+                    android:checked='true'
+                    android:minHeight='48dp'
+                    android:text='@string/tab_summary' />
+                <RadioButton
+                    android:id='@+id/meeting_tab_insights'
+                    style='@style/Segment.Middle'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/tab_insights' />
+                <RadioButton
+                    android:id='@+id/meeting_tab_transcript'
+                    style='@style/Segment.End'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/tab_transcript' />
+            </RadioGroup>
+
+            <!-- Summary -->
+            <LinearLayout
+                android:id='@+id/pane_summary'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:orientation='vertical'>
+                <LinearLayout
+                    android:id='@+id/summary_state'
+                    style='@style/Section'
+                    android:layout_width='match_parent'
+                    android:layout_height='wrap_content'
+                    android:gravity='center_horizontal'
+                    android:padding='@dimen/space_l'>
+                    <ImageView
+                        android:id='@+id/summary_state_icon'
+                        style='@style/Tile.Violet'
+                        android:layout_width='52dp'
+                        android:layout_height='52dp'
+                        android:contentDescription='@null'
+                        android:padding='13dp'
+                        android:src='@drawable/ic_sparkle' />
+                    <ProgressBar
+                        android:id='@+id/summary_progress'
+                        android:layout_width='36dp'
+                        android:layout_height='36dp'
+                        android:indeterminateTint='@color/primary_text'
+                        android:visibility='gone' />
+                    <TextView
+                        android:id='@+id/summary_state_text'
+                        style='@style/Text.BodySmall'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:layout_marginTop='@dimen/space_m'
+                        android:gravity='center'
+                        android:text='@string/summary_empty_body' />
+                    <Button
+                        android:id='@+id/summary_generate'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:layout_marginTop='@dimen/space_m'
+                        android:text='@string/summary_generate' />
+                </LinearLayout>
+                <LinearLayout
+                    android:id='@+id/summary_body'
+                    style='@style/Card'
+                    android:layout_width='match_parent'
+                    android:layout_height='wrap_content'
+                    android:orientation='vertical'
+                    android:visibility='gone' />
+            </LinearLayout>
+
+            <!-- Insights -->
+            <LinearLayout
+                android:id='@+id/pane_insights'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:orientation='vertical'
+                android:visibility='gone'>
+                <LinearLayout
+                    android:id='@+id/insights_list'
+                    android:layout_width='match_parent'
+                    android:layout_height='wrap_content'
+                    android:orientation='vertical' />
+                <TextView
+                    android:id='@+id/insights_none'
+                    style='@style/Text.BodySmall'
+                    android:layout_width='match_parent'
+                    android:layout_height='wrap_content'
+                    android:background='@drawable/kit_section'
+                    android:gravity='center'
+                    android:padding='@dimen/space_l'
+                    android:text='@string/no_insights'
+                    android:visibility='gone' />
+            </LinearLayout>
+
+            <!-- Transcript -->
+            <LinearLayout
+                android:id='@+id/pane_transcript'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:orientation='vertical'
+                android:visibility='gone'>
+                <LinearLayout
+                    android:id='@+id/transcript_bar'
+                    android:layout_width='match_parent'
+                    android:layout_height='wrap_content'
+                    android:layout_marginBottom='@dimen/space_s'
+                    android:gravity='center_vertical'
+                    android:orientation='horizontal'>
+                    <CheckBox
+                        android:id='@+id/chip_corrected'
+                        style='@style/Chip'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:checked='true'
+                        android:minHeight='48dp'
+                        android:text='@string/variant_corrected' />
+                    <CheckBox
+                        android:id='@+id/chip_raw'
+                        style='@style/Chip'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:minHeight='48dp'
+                        android:text='@string/variant_raw' />
+                    <View
+                        android:layout_width='0dp'
+                        android:layout_height='1dp'
+                        android:layout_weight='1' />
+                    <ImageButton
+                        android:id='@+id/transcript_copy'
+                        style='@style/IconButton.Tonal'
+                        android:layout_width='48dp'
+                        android:layout_height='48dp'
+                        android:contentDescription='@string/cd_copy'
+                        android:src='@drawable/ic_copy' />
+                </LinearLayout>
+                <LinearLayout
+                    android:id='@+id/transcript_list'
+                    style='@style/Section'
+                    android:layout_width='match_parent'
+                    android:layout_height='wrap_content' />
+                <TextView
+                    android:id='@+id/transcript_none'
+                    style='@style/Text.BodySmall'
+                    android:layout_width='match_parent'
+                    android:layout_height='wrap_content'
+                    android:background='@drawable/kit_section'
+                    android:gravity='center'
+                    android:padding='@dimen/space_l'
+                    android:text='@string/no_transcript'
+                    android:visibility='gone' />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

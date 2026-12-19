@@ -1,0 +1,401 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android='http://schemas.android.com/apk/res/android'
+    android:id='@+id/page_settings'
+    android:layout_width='match_parent'
+    android:layout_height='match_parent'
+    android:clipToPadding='false'
+    android:scrollbars='none'
+    android:visibility='gone'>
+
+    <LinearLayout
+        android:id='@+id/settings_content'
+        android:layout_width='match_parent'
+        android:layout_height='wrap_content'
+        android:orientation='vertical'
+        android:paddingStart='@dimen/screen_padding'
+        android:paddingTop='@dimen/space_m'
+        android:paddingEnd='@dimen/screen_padding'
+        android:paddingBottom='@dimen/nav_clearance'>
+
+        <TextView
+            style='@style/Text.Headline'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:text='@string/settings_title' />
+        <TextView
+            style='@style/Text.Body'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:text='@string/settings_subtitle' />
+
+        <!-- Gemini connection -->
+        <TextView
+            style='@style/Text.Eyebrow'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_l'
+            android:layout_marginBottom='@dimen/space_s'
+            android:text='@string/sec_connection' />
+        <LinearLayout
+            style='@style/Card'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:orientation='vertical'>
+            <TextView
+                style='@style/Text.FieldLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:labelFor='@+id/set_key'
+                android:text='@string/field_api_key' />
+            <LinearLayout
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:gravity='center_vertical'
+                android:orientation='horizontal'>
+                <EditText
+                    android:id='@+id/set_key'
+                    android:layout_width='0dp'
+                    android:layout_height='wrap_content'
+                    android:layout_weight='1'
+                    android:hint='@string/hint_api_key'
+                    android:imeOptions='actionDone'
+                    android:importantForAutofill='no'
+                    android:inputType='textPassword'
+                    android:maxLines='1'
+                    android:textDirection='ltr' />
+                <ImageButton
+                    android:id='@+id/set_key_show'
+                    android:layout_width='48dp'
+                    android:layout_height='48dp'
+                    android:layout_marginStart='@dimen/space_xs'
+                    android:contentDescription='@string/cd_show_key'
+                    android:src='@drawable/ic_eye' />
+            </LinearLayout>
+            <TextView
+                android:id='@+id/set_key_help'
+                style='@style/Text.Helper'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:text='@string/help_api_key' />
+            <LinearLayout
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:orientation='horizontal'>
+                <Button
+                    android:id='@+id/set_get_key'
+                    style='@style/Button.Outlined'
+                    android:layout_width='0dp'
+                    android:layout_height='wrap_content'
+                    android:layout_weight='1'
+                    android:paddingStart='12dp'
+                    android:paddingEnd='12dp'
+                    android:text='@string/btn_get_key' />
+                <Button
+                    android:id='@+id/set_test'
+                    style='@style/Button.Tonal'
+                    android:layout_width='0dp'
+                    android:layout_height='wrap_content'
+                    android:layout_marginStart='@dimen/space_s'
+                    android:layout_weight='1'
+                    android:paddingStart='12dp'
+                    android:paddingEnd='12dp'
+                    android:text='@string/btn_test' />
+            </LinearLayout>
+            <TextView
+                android:id='@+id/set_test_result'
+                style='@style/Text.Helper'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_s'
+                android:visibility='gone' />
+        </LinearLayout>
+
+        <!-- Live transcription -->
+        <TextView
+            style='@style/Text.Eyebrow'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_l'
+            android:layout_marginBottom='@dimen/space_s'
+            android:text='@string/sec_transcription' />
+        <LinearLayout
+            style='@style/Card'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:orientation='vertical'>
+            <TextView
+                style='@style/Text.FieldLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:labelFor='@+id/set_live_model'
+                android:text='@string/field_live_model' />
+            <EditText
+                android:id='@+id/set_live_model'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:imeOptions='actionDone'
+                android:importantForAutofill='no'
+                android:inputType='text|textNoSuggestions'
+                android:maxLines='1'
+                android:textDirection='ltr' />
+
+            <TextView
+                style='@style/Text.FieldLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:text='@string/field_language' />
+            <HorizontalScrollView
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:scrollbars='none'>
+                <LinearLayout
+                    android:layout_width='wrap_content'
+                    android:layout_height='wrap_content'
+                    android:orientation='horizontal'>
+                    <CheckBox
+                        android:id='@+id/set_lang_auto'
+                        style='@style/Chip'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:minHeight='48dp'
+                        android:text='@string/lang_auto' />
+                    <CheckBox
+                        android:id='@+id/set_lang_he'
+                        style='@style/Chip'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:minHeight='48dp'
+                        android:text='@string/lang_he' />
+                    <CheckBox
+                        android:id='@+id/set_lang_en'
+                        style='@style/Chip'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:minHeight='48dp'
+                        android:text='@string/lang_en' />
+                    <CheckBox
+                        android:id='@+id/set_lang_both'
+                        style='@style/Chip'
+                        android:layout_width='wrap_content'
+                        android:layout_height='wrap_content'
+                        android:minHeight='48dp'
+                        android:text='@string/lang_both' />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <TextView
+                style='@style/Text.FieldLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:text='@string/field_mode' />
+            <RadioGroup
+                android:id='@+id/set_mode'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:orientation='horizontal'>
+                <RadioButton
+                    android:id='@+id/set_mode_verbatim'
+                    style='@style/Segment.Start'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/mode_verbatim' />
+                <RadioButton
+                    android:id='@+id/set_mode_smart'
+                    style='@style/Segment.End'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/mode_smart' />
+            </RadioGroup>
+
+            <TextView
+                style='@style/Text.FieldLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:labelFor='@+id/set_vocab'
+                android:text='@string/field_vocab' />
+            <EditText
+                android:id='@+id/set_vocab'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:hint='@string/hint_vocab'
+                android:importantForAutofill='no'
+                android:inputType='textMultiLine|textNoSuggestions'
+                android:maxLines='4' />
+            <TextView
+                style='@style/Text.Helper'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:text='@string/help_vocab' />
+        </LinearLayout>
+
+        <!-- Segment processing -->
+        <TextView
+            style='@style/Text.Eyebrow'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_l'
+            android:layout_marginBottom='@dimen/space_s'
+            android:text='@string/sec_processing' />
+        <LinearLayout
+            style='@style/Card'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:orientation='vertical'>
+            <Switch
+                android:id='@+id/set_insights'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:text='@string/sw_insights' />
+            <Switch
+                android:id='@+id/set_factcheck'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:text='@string/sw_factcheck' />
+            <Switch
+                android:id='@+id/set_search'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:text='@string/sw_search' />
+            <Switch
+                android:id='@+id/set_summary'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:text='@string/sw_summary' />
+
+            <TextView
+                style='@style/Text.FieldLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:labelFor='@+id/set_analysis_model'
+                android:text='@string/field_analysis_model' />
+            <EditText
+                android:id='@+id/set_analysis_model'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:imeOptions='actionDone'
+                android:importantForAutofill='no'
+                android:inputType='text|textNoSuggestions'
+                android:maxLines='1'
+                android:textDirection='ltr' />
+
+            <TextView
+                style='@style/Text.FieldLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:text='@string/field_segment' />
+            <RadioGroup
+                android:id='@+id/set_segment'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:orientation='horizontal'>
+                <RadioButton
+                    android:id='@+id/set_seg_30'
+                    style='@style/Segment.Start'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/seg_30' />
+                <RadioButton
+                    android:id='@+id/set_seg_60'
+                    style='@style/Segment.Middle'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/seg_60' />
+                <RadioButton
+                    android:id='@+id/set_seg_120'
+                    style='@style/Segment.End'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/seg_120' />
+            </RadioGroup>
+
+            <TextView
+                style='@style/Text.FieldLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:text='@string/field_out_lang' />
+            <RadioGroup
+                android:id='@+id/set_out_lang'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:orientation='horizontal'>
+                <RadioButton
+                    android:id='@+id/set_out_he'
+                    style='@style/Segment.Start'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/lang_he' />
+                <RadioButton
+                    android:id='@+id/set_out_en'
+                    style='@style/Segment.Middle'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/lang_en' />
+                <RadioButton
+                    android:id='@+id/set_out_auto'
+                    style='@style/Segment.End'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/out_auto' />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Recording -->
+        <TextView
+            style='@style/Text.Eyebrow'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_l'
+            android:layout_marginBottom='@dimen/space_s'
+            android:text='@string/sec_recording' />
+        <LinearLayout
+            style='@style/Card'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:orientation='vertical'>
+            <Switch
+                android:id='@+id/set_save_audio'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:text='@string/sw_save_audio' />
+            <Switch
+                android:id='@+id/set_keep_on'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:text='@string/sw_keep_on' />
+        </LinearLayout>
+
+        <!-- Where the data goes -->
+        <TextView
+            style='@style/Text.Eyebrow'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_l'
+            android:layout_marginBottom='@dimen/space_s'
+            android:text='@string/sec_privacy' />
+        <LinearLayout
+            style='@style/Section'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'>
+            <TextView
+                style='@style/Text.BodySmall'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:text='@string/privacy_body' />
+        </LinearLayout>
+
+        <TextView
+            android:id='@+id/set_version'
+            style='@style/Text.Caption'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_l'
+            android:gravity='center' />
+    </LinearLayout>
+</ScrollView>

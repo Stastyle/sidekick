@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name='check_again'>בדוק שוב</string>
+    <string name='check_no_search_plan'>נבדק מהידע של המודל, בלי מקורות. חיפוש Google לא קיבל את הבקשה עם מפתח ה-API הזה (מכסה או תוכנית); ב-Free tier אימות מול חיפוש אינו זמין.</string>
+    <string name='check_no_search_failed'>נבדק מהידע של המודל, בלי מקורות. הבדיקה מול חיפוש Google לא החזירה תשובה שמישה.</string>
+</resources>

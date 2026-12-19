@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Touchless Studio design kit 2.1 · seed #00B8D9 · glow · always dark. Studio writes this file from studio.json "design"; change the design with set_design, not here. -->
+<resources>
+    <style name="Kit.Theme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/background</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlNormal">@color/on_surface_variant</item>
+        <item name="android:colorControlActivated">@color/primary_text</item>
+        <item name="android:colorControlHighlight">@color/kit_ripple</item>
+        <item name="android:colorButtonNormal">@color/primary</item>
+        <item name="android:colorEdgeEffect">@color/primary</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">@bool/kit_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/kit_light_bars</item>
+        <item name="android:textColorPrimary">@color/on_surface</item>
+        <item name="android:textColorSecondary">@color/on_surface_variant</item>
+        <item name="android:textColorHint">@color/on_surface_variant</item>
+        <item name="android:textColorLink">@color/primary_text</item>
+        <item name="android:textColorHighlight">@color/kit_selection</item>
+        <item name="android:buttonStyle">@style/Button.Filled</item>
+        <item name="android:imageButtonStyle">@style/IconButton</item>
+        <item name="android:editTextStyle">@style/Field</item>
+        <item name="android:checkboxStyle">@style/CheckBox</item>
+        <item name="android:radioButtonStyle">@style/Radio</item>
+        <item name="android:switchStyle">@style/Switch</item>
+        <item name="android:seekBarStyle">@style/Slider</item>
+        <item name="android:progressBarStyleHorizontal">@style/Progress</item>
+        <item name="android:alertDialogTheme">@style/Kit.Dialog</item>
+    </style>
+    <style name="Kit.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/kit_dialog_bg</item>
+        <item name="android:colorBackground">@color/dialog</item>
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlHighlight">@color/kit_ripple</item>
+        <item name="android:textColorPrimary">@color/on_surface</item>
+        <item name="android:textColorSecondary">@color/on_surface_variant</item>
+        <item name="android:buttonBarButtonStyle">@style/Button.Text</item>
+    </style>
+</resources>

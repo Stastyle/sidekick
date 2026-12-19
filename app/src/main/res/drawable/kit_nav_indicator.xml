@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Touchless Studio design kit 2.1 · seed #00B8D9 · glow · always dark. Studio writes this file from studio.json "design"; change the design with set_design, not here. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true"><shape android:shape="rectangle"><gradient android:startColor="@color/hero_start" android:centerColor="@color/hero_mid" android:endColor="@color/hero_end" android:angle="0" /><corners android:radius="100dp" /></shape></item>
+    <item><shape android:shape="rectangle"><solid android:color="#00000000" /><corners android:radius="16dp" /></shape></item>
+</selector>

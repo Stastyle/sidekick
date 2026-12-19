@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- The app's theme: design kit v2 (kit_styles.xml) plus what this app adds here. -->
+    <style name='AppTheme' parent='@style/Kit.Theme' />
+
+    <!-- The recording state, in a small capsule with a colored dot. -->
+    <style name='StatusPill'>
+        <item name='android:background'>@drawable/kit_status</item>
+        <item name='android:drawableStart'>@drawable/dot_status</item>
+        <item name='android:drawablePadding'>8dp</item>
+        <item name='android:fontFamily'>sans-serif-medium</item>
+        <item name='android:paddingStart'>12dp</item>
+        <item name='android:paddingEnd'>12dp</item>
+        <item name='android:paddingTop'>6dp</item>
+        <item name='android:paddingBottom'>6dp</item>
+        <item name='android:textColor'>@color/on_secondary_container</item>
+        <item name='android:textSize'>13sp</item>
+        <item name='android:maxLines'>1</item>
+    </style>
+
+    <!-- A small count next to a label. -->
+    <style name='CountPill'>
+        <item name='android:background'>@drawable/kit_status</item>
+        <item name='android:fontFamily'>sans-serif-medium</item>
+        <item name='android:paddingStart'>10dp</item>
+        <item name='android:paddingEnd'>10dp</item>
+        <item name='android:paddingTop'>3dp</item>
+        <item name='android:paddingBottom'>3dp</item>
+        <item name='android:textColor'>@color/on_secondary_container</item>
+        <item name='android:textSize'>12sp</item>
+        <item name='android:fontFeatureSettings'>tnum</item>
+    </style>
+
+    <!-- The one main action: a brand-gradient capsule with an icon next to its text. -->
+    <style name='BigAction'>
+        <item name='android:background'>@drawable/kit_btn_filled</item>
+        <item name='android:orientation'>horizontal</item>
+        <item name='android:gravity'>center</item>
+        <item name='android:clickable'>true</item>
+        <item name='android:focusable'>true</item>
+        <item name='android:paddingStart'>24dp</item>
+        <item name='android:paddingEnd'>24dp</item>
+    </style>
+
+    <!-- Transcript text: body size, main text color. -->
+    <style name='ParaText' parent='@style/Text.Body'>
+        <item name='android:textColor'>@color/on_surface</item>
+    </style>
+
+    <style name='TileSmall' parent='@style/Tile'>
+        <item name='android:layout_width'>32dp</item>
+        <item name='android:layout_height'>32dp</item>
+        <item name='android:padding'>7dp</item>
+    </style>
+</resources>

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FrameLayout xmlns:android='http://schemas.android.com/apk/res/android'
+    android:id='@+id/live_insights_pane'
+    android:layout_width='match_parent'
+    android:layout_height='match_parent'>
+
+    <ScrollView
+        android:id='@+id/live_insights_scroll'
+        android:layout_width='match_parent'
+        android:layout_height='match_parent'
+        android:clipToPadding='false'
+        android:scrollbars='none'>
+        <LinearLayout
+            android:id='@+id/live_insights'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:orientation='vertical' />
+    </ScrollView>
+
+    <LinearLayout
+        android:id='@+id/live_insights_empty'
+        style='@style/Section'
+        android:layout_width='match_parent'
+        android:layout_height='match_parent'
+        android:gravity='center'
+        android:padding='@dimen/space_m'>
+        <ImageView
+            style='@style/Tile.Violet'
+            android:layout_width='52dp'
+            android:layout_height='52dp'
+            android:contentDescription='@null'
+            android:padding='13dp'
+            android:src='@drawable/ic_sparkle' />
+        <TextView
+            style='@style/Text.Subtitle'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_m'
+            android:gravity='center'
+            android:text='@string/empty_insights_title' />
+        <TextView
+            android:id='@+id/live_insights_empty_body'
+            style='@style/Text.BodySmall'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_xs'
+            android:gravity='center'
+            android:text='@string/empty_insights_body' />
+    </LinearLayout>
+</FrameLayout>

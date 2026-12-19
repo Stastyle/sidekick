@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Touchless Studio design kit 2.1 · seed #00B8D9 · glow · always dark. Studio writes this file from studio.json "design"; change the design with set_design, not here. -->
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">16dp</dimen>
+    <dimen name="space_l">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="radius_xs">8dp</dimen>
+    <dimen name="radius_s">12dp</dimen>
+    <dimen name="radius_m">16dp</dimen>
+    <dimen name="radius_l">22dp</dimen>
+    <dimen name="radius_xl">28dp</dimen>
+    <dimen name="radius">22dp</dimen>
+    <dimen name="radius_button">100dp</dimen>
+    <dimen name="radius_chip">100dp</dimen>
+    <dimen name="button_height">54dp</dimen>
+    <dimen name="button_height_small">40dp</dimen>
+    <dimen name="button_height_large">60dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="field_height">54dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="tile_size">44dp</dimen>
+    <dimen name="tile_size_small">36dp</dimen>
+    <dimen name="list_item_height">72dp</dimen>
+    <dimen name="list_gap">10dp</dimen>
+    <dimen name="nav_bar_height">80dp</dimen>
+</resources>

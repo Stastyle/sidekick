@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FrameLayout xmlns:android='http://schemas.android.com/apk/res/android'
+    android:id='@+id/live_transcript_pane'
+    style='@style/Section'
+    android:layout_width='match_parent'
+    android:layout_height='match_parent'
+    android:padding='0dp'>
+
+    <ScrollView
+        android:id='@+id/live_transcript_scroll'
+        android:layout_width='match_parent'
+        android:layout_height='match_parent'
+        android:clipToPadding='false'
+        android:padding='@dimen/card_padding'
+        android:scrollbars='none'
+        android:visibility='invisible'>
+        <LinearLayout
+            android:id='@+id/live_transcript'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:orientation='vertical' />
+    </ScrollView>
+
+    <LinearLayout
+        android:id='@+id/live_empty'
+        android:layout_width='match_parent'
+        android:layout_height='match_parent'
+        android:gravity='center'
+        android:orientation='vertical'
+        android:padding='@dimen/space_m'>
+        <ImageView
+            style='@style/Tile'
+            android:layout_width='52dp'
+            android:layout_height='52dp'
+            android:contentDescription='@null'
+            android:padding='13dp'
+            android:src='@drawable/ic_mic' />
+        <TextView
+            android:id='@+id/live_empty_title'
+            style='@style/Text.Subtitle'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_m'
+            android:gravity='center'
+            android:text='@string/empty_live_title' />
+        <TextView
+            android:id='@+id/live_empty_body'
+            style='@style/Text.BodySmall'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_xs'
+            android:gravity='center'
+            android:text='@string/empty_live_body' />
+    </LinearLayout>
+</FrameLayout>

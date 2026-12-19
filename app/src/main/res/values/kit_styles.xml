@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Touchless Studio design kit 2.1 · seed #00B8D9 · glow · always dark. Studio writes this file from studio.json "design"; change the design with set_design, not here. -->
+<resources>
+    <style name="Kit.Theme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/background</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlNormal">@color/on_surface_variant</item>
+        <item name="android:colorControlActivated">@color/primary_text</item>
+        <item name="android:colorControlHighlight">@color/kit_ripple</item>
+        <item name="android:colorButtonNormal">@color/primary</item>
+        <item name="android:colorEdgeEffect">@color/primary</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">@bool/kit_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/kit_light_bars</item>
+        <item name="android:textColorPrimary">@color/on_surface</item>
+        <item name="android:textColorSecondary">@color/on_surface_variant</item>
+        <item name="android:textColorHint">@color/on_surface_variant</item>
+        <item name="android:textColorLink">@color/primary_text</item>
+        <item name="android:textColorHighlight">@color/kit_selection</item>
+        <item name="android:buttonStyle">@style/Button.Filled</item>
+        <item name="android:imageButtonStyle">@style/IconButton</item>
+        <item name="android:editTextStyle">@style/Field</item>
+        <item name="android:checkboxStyle">@style/CheckBox</item>
+        <item name="android:radioButtonStyle">@style/Radio</item>
+        <item name="android:switchStyle">@style/Switch</item>
+        <item name="android:seekBarStyle">@style/Slider</item>
+        <item name="android:progressBarStyleHorizontal">@style/Progress</item>
+        <item name="android:alertDialogTheme">@style/Kit.Dialog</item>
+    </style>
+    <style name="Kit.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/kit_dialog_bg</item>
+        <item name="android:colorBackground">@color/dialog</item>
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlHighlight">@color/kit_ripple</item>
+        <item name="android:textColorPrimary">@color/on_surface</item>
+        <item name="android:textColorSecondary">@color/on_surface_variant</item>
+        <item name="android:buttonBarButtonStyle">@style/Button.Text</item>
+    </style>
+    <style name="Text.Display">
+        <item name="android:textSize">52sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">900</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.Headline">
+        <item name="android:textSize">30sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">800</item>
+        <item name="android:letterSpacing">-0.015</item>
+    </style>
+    <style name="Text.Title">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+    <style name="Text.Subtitle">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
+    <style name="Text.Body">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/on_surface_variant</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+    </style>
+    <style name="Text.BodySmall">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/on_surface_variant</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+    <style name="Text.Label">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
+    <style name="Text.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/on_surface_variant</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textFontWeight">500</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+    <style name="Text.FieldLabel">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+    <style name="Text.Helper">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/on_surface_variant</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:layout_marginTop">6dp</item>
+    </style>
+    <style name="Button.Filled" parent="@android:style/Widget.Material.Button">
+        <item name="android:background">@drawable/kit_btn_filled</item>
+        <item name="android:textColor">@color/kit_on_filled</item>
+        <item name="android:drawableTint">@color/kit_on_filled</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:minWidth">64dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Button.Primary" parent="@style/Button.Filled">
+    </style>
+    <style name="Button.Tonal" parent="@style/Button.Filled">
+        <item name="android:background">@drawable/kit_btn_tonal</item>
+        <item name="android:textColor">@color/kit_on_tonal</item>
+        <item name="android:drawableTint">@color/kit_on_tonal</item>
+    </style>
+    <style name="Button.Outlined" parent="@style/Button.Filled">
+        <item name="android:background">@drawable/kit_btn_outlined</item>
+        <item name="android:textColor">@color/kit_on_outlined</item>
+        <item name="android:drawableTint">@color/kit_on_outlined</item>
+    </style>
+    <style name="Button.Text" parent="@style/Button.Filled">
+        <item name="android:background">@drawable/kit_btn_text</item>
+        <item name="android:textColor">@color/kit_on_outlined</item>
+        <item name="android:drawableTint">@color/kit_on_outlined</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:minWidth">48dp</item>
+    </style>
+    <style name="Button.Error" parent="@style/Button.Filled">
+        <item name="android:background">@drawable/kit_btn_error</item>
+        <item name="android:textColor">@color/kit_on_error</item>
+        <item name="android:drawableTint">@color/kit_on_error</item>
+    </style>
+    <style name="Button.Fab" parent="@style/Button.Filled">
+        <item name="android:background">@drawable/kit_fab</item>
+        <item name="android:textColor">@color/kit_on_hero</item>
+        <item name="android:drawableTint">@color/kit_on_hero</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:minWidth">56dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:elevation">6dp</item>
+    </style>
+    <style name="IconButton" parent="@android:style/Widget.Material.ImageButton">
+        <item name="android:background">@drawable/kit_icon_btn</item>
+        <item name="android:tint">@color/kit_icon_button</item>
+        <item name="android:minWidth">@dimen/touch_target</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:scaleType">center</item>
+    </style>
+    <style name="IconButton.Filled" parent="@style/IconButton">
+        <item name="android:background">@drawable/kit_icon_btn_filled</item>
+        <item name="android:tint">@color/kit_on_icon_filled</item>
+    </style>
+    <style name="IconButton.Tonal" parent="@style/IconButton">
+        <item name="android:background">@drawable/kit_icon_btn_tonal</item>
+        <item name="android:tint">@color/kit_on_icon_tonal</item>
+    </style>
+    <style name="Chip" parent="@android:style/Widget.Material.CompoundButton.CheckBox">
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/kit_chip</item>
+        <item name="android:textColor">@color/kit_on_chip</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_marginEnd">8dp</item>
+    </style>
+    <style name="Segment.Start" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+        <item name="android:button">@null</item>
+        <item name="android:textColor">@color/kit_on_segment</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:background">@drawable/kit_segment_start</item>
+    </style>
+    <style name="Segment.Middle" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+        <item name="android:button">@null</item>
+        <item name="android:textColor">@color/kit_on_segment</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:background">@drawable/kit_segment_middle</item>
+        <item name="android:layout_marginStart">-1dp</item>
+    </style>
+    <style name="Segment.End" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+        <item name="android:button">@null</item>
+        <item name="android:textColor">@color/kit_on_segment</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:background">@drawable/kit_segment_end</item>
+        <item name="android:layout_marginStart">-1dp</item>
+    </style>
+    <style name="Field" parent="@android:style/Widget.Material.EditText">
+        <item name="android:background">@drawable/kit_field</item>
+        <item name="android:minHeight">@dimen/field_height</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textColorHint">@color/on_surface_variant</item>
+        <item name="android:textCursorDrawable">@drawable/kit_cursor</item>
+    </style>
+    <style name="Switch" parent="@android:style/Widget.Material.CompoundButton.Switch">
+        <item name="android:thumb">@drawable/kit_switch_thumb</item>
+        <item name="android:track">@drawable/kit_switch_track</item>
+        <item name="android:switchMinWidth">52dp</item>
+        <item name="android:switchPadding">16dp</item>
+        <item name="android:showText">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+    </style>
+    <style name="CheckBox" parent="@android:style/Widget.Material.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/kit_checkbox</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+    </style>
+    <style name="Radio" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/kit_radio</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+    </style>
+    <style name="Slider" parent="@android:style/Widget.Material.SeekBar">
+        <item name="android:progressDrawable">@drawable/kit_slider_track</item>
+        <item name="android:thumb">@drawable/kit_slider_thumb</item>
+        <item name="android:splitTrack">false</item>
+        <item name="android:minHeight">16dp</item>
+        <item name="android:maxHeight">16dp</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:thumbOffset">2dp</item>
+    </style>
+    <style name="Physical">
+        <item name="android:layoutDirection">ltr</item>
+    </style>
+    <style name="Board">
+        <item name="android:layoutDirection">ltr</item>
+    </style>
+    <style name="GameControls">
+        <item name="android:layoutDirection">ltr</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="Slider.Physical" parent="@style/Slider">
+        <item name="android:layoutDirection">ltr</item>
+    </style>
+    <style name="Progress" parent="@android:style/Widget.Material.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/kit_progress</item>
+        <item name="android:minHeight">6dp</item>
+        <item name="android:maxHeight">6dp</item>
+        <item name="android:indeterminateTint">@color/primary_text</item>
+    </style>
+    <style name="Card">
+        <item name="android:background">@drawable/kit_card</item>
+        <item name="android:padding">@dimen/card_padding</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+    <style name="HeroCard">
+        <item name="android:background">@drawable/kit_hero</item>
+        <item name="android:padding">20dp</item>
+    </style>
+    <style name="ListItem">
+        <item name="android:background">@drawable/kit_list_single</item>
+        <item name="android:minHeight">@dimen/list_item_height</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:layout_marginBottom">@dimen/list_gap</item>
+    </style>
+    <style name="Tile">
+        <item name="android:background">@drawable/kit_tile</item>
+        <item name="android:layout_width">@dimen/tile_size</item>
+        <item name="android:layout_height">@dimen/tile_size</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:backgroundTint">@color/primary_container</item>
+        <item name="android:tint">@color/on_primary_container</item>
+    </style>
+    <style name="Tile.Blue" parent="@style/Tile">
+        <item name="android:backgroundTint">@color/item_blue</item>
+        <item name="android:tint">@color/on_item</item>
+    </style>
+    <style name="Tile.Sky" parent="@style/Tile">
+        <item name="android:backgroundTint">@color/item_sky</item>
+        <item name="android:tint">@color/on_item</item>
+    </style>
+    <style name="Tile.Green" parent="@style/Tile">
+        <item name="android:backgroundTint">@color/item_green</item>
+        <item name="android:tint">@color/on_item</item>
+    </style>
+    <style name="Tile.Amber" parent="@style/Tile">
+        <item name="android:backgroundTint">@color/item_amber</item>
+        <item name="android:tint">@color/on_item</item>
+    </style>
+    <style name="Tile.Orange" parent="@style/Tile">
+        <item name="android:backgroundTint">@color/item_orange</item>
+        <item name="android:tint">@color/on_item</item>
+    </style>
+    <style name="Tile.Red" parent="@style/Tile">
+        <item name="android:backgroundTint">@color/item_red</item>
+        <item name="android:tint">@color/on_item</item>
+    </style>
+    <style name="Tile.Violet" parent="@style/Tile">
+        <item name="android:backgroundTint">@color/item_violet</item>
+        <item name="android:tint">@color/on_item</item>
+    </style>
+    <style name="NavBar">
+        <item name="android:background">@drawable/kit_nav_bar</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:minHeight">68dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:layout_marginStart">18dp</item>
+        <item name="android:layout_marginEnd">18dp</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="NavItem">
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="NavIndicator">
+        <item name="android:background">@drawable/kit_nav_indicator</item>
+        <item name="android:layout_width">60dp</item>
+        <item name="android:layout_height">32dp</item>
+    </style>
+    <style name="NavIcon">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:tint">@color/kit_nav_icon</item>
+    </style>
+    <style name="NavLabel">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/kit_nav_label</item>
+        <item name="android:layout_marginTop">4dp</item>
+    </style>
+    <style name="Badge">
+        <item name="android:background">@drawable/kit_badge</item>
+        <item name="android:textColor">@color/on_error</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minWidth">18dp</item>
+        <item name="android:minHeight">18dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">5dp</item>
+        <item name="android:paddingEnd">5dp</item>
+    </style>
+    <style name="Divider">
+        <item name="android:background">@color/outline_variant</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+    </style>
+    <style name="Button.Brand" parent="@style/Button.Filled">
+    </style>
+    <style name="Glass">
+        <item name="android:background">@drawable/kit_glass</item>
+        <item name="android:textColor">@color/kit_on_glass</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">34dp</item>
+    </style>
+    <style name="Section">
+        <item name="android:background">@drawable/kit_section</item>
+        <item name="android:padding">@dimen/card_padding</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="Halo">
+        <item name="android:background">@drawable/kit_halo</item>
+    </style>
+    <style name="Brand">
+        <item name="android:background">@drawable/kit_brand</item>
+    </style>
+    <style name="Scrim.Bottom">
+        <item name="android:background">@drawable/kit_scrim_bottom</item>
+    </style>
+    <style name="Scrim.Top">
+        <item name="android:background">@drawable/kit_scrim_top</item>
+    </style>
+    <style name="Text.Eyebrow">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/on_surface_variant</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="Text.Score">
+        <item name="android:textSize">96sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">900</item>
+        <item name="android:letterSpacing">-0.03</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Touchless Studio design kit 2.1 · seed #00B8D9 · glow · always dark. Studio writes this file from studio.json "design"; change the design with set_design, not here. -->
+<resources>
+    <dimen name="screen_padding">32dp</dimen>
+    <dimen name="space_l">32dp</dimen>
+    <dimen name="space_xl">40dp</dimen>
+    <dimen name="card_padding">24dp</dimen>
+</resources>

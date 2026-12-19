@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name='check_again'>Check again</string>
+    <string name='check_no_search_plan'>Checked from the knowledge of the model, without sources. Google Search did not accept the request for this API key (quota or plan); on the free tier, search grounding is not available.</string>
+    <string name='check_no_search_failed'>Checked from the knowledge of the model, without sources. The check with Google Search did not return a usable answer.</string>
+</resources>

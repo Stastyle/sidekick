@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FrameLayout xmlns:android='http://schemas.android.com/apk/res/android'
+    android:id='@+id/root'
+    android:layout_width='match_parent'
+    android:layout_height='match_parent'>
+
+    <include layout='@layout/page_live' />
+
+    <include layout='@layout/page_meetings' />
+
+    <include layout='@layout/page_settings' />
+
+    <LinearLayout
+        android:id='@+id/nav'
+        style='@style/NavBar'
+        android:layout_width='match_parent'
+        android:layout_height='wrap_content'
+        android:layout_gravity='bottom|center_horizontal'>
+
+        <LinearLayout style='@style/NavItem'>
+            <FrameLayout style='@style/NavIndicator'>
+                <ImageView
+                    style='@style/NavIcon'
+                    android:contentDescription='@null'
+                    android:src='@drawable/ic_mic' />
+            </FrameLayout>
+            <TextView
+                style='@style/NavLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:text='@string/nav_live' />
+        </LinearLayout>
+
+        <LinearLayout style='@style/NavItem'>
+            <FrameLayout style='@style/NavIndicator'>
+                <ImageView
+                    style='@style/NavIcon'
+                    android:contentDescription='@null'
+                    android:src='@drawable/ic_list' />
+            </FrameLayout>
+            <TextView
+                style='@style/NavLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:text='@string/nav_meetings' />
+        </LinearLayout>
+
+        <LinearLayout style='@style/NavItem'>
+            <FrameLayout style='@style/NavIndicator'>
+                <ImageView
+                    style='@style/NavIcon'
+                    android:contentDescription='@null'
+                    android:src='@drawable/ic_settings' />
+            </FrameLayout>
+            <TextView
+                style='@style/NavLabel'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:text='@string/nav_settings' />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

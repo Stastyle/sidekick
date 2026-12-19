@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- A fact check that did not finish: the reason, and a button that runs it again. -->
+<LinearLayout xmlns:android='http://schemas.android.com/apk/res/android'
+    android:layout_width='match_parent'
+    android:layout_height='wrap_content'
+    android:gravity='center_vertical'
+    android:orientation='horizontal'
+    android:paddingStart='13dp'
+    android:paddingTop='6dp'>
+    <TextView
+        android:id='@+id/check_failed_text'
+        style='@style/Text.Caption'
+        android:layout_width='0dp'
+        android:layout_height='wrap_content'
+        android:layout_weight='1'
+        android:textColor='@color/error' />
+    <Button
+        android:id='@+id/check_again'
+        style='@style/Button.Tonal'
+        android:layout_width='wrap_content'
+        android:layout_height='wrap_content'
+        android:layout_marginStart='@dimen/space_s'
+        android:minHeight='48dp'
+        android:text='@string/check_again' />
+</LinearLayout>

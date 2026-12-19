@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon background: a gradient in the app's color. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:startColor="#FF009CB8" android:endColor="#FFFF3BA9" android:angle="315" />
+</shape>

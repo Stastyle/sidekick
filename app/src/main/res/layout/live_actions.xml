@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android='http://schemas.android.com/apk/res/android'
+    android:layout_width='match_parent'
+    android:layout_height='wrap_content'
+    android:layout_marginTop='@dimen/space_s'
+    android:gravity='center_vertical'
+    android:orientation='horizontal'>
+
+    <ImageButton
+        android:id='@+id/live_pause'
+        style='@style/IconButton.Tonal'
+        android:layout_width='@dimen/button_height'
+        android:layout_height='@dimen/button_height'
+        android:layout_marginEnd='@dimen/space_s'
+        android:contentDescription='@string/cd_pause'
+        android:src='@drawable/ic_pause'
+        android:visibility='gone' />
+
+    <LinearLayout
+        android:id='@+id/live_action'
+        style='@style/BigAction'
+        android:layout_width='0dp'
+        android:layout_height='@dimen/button_height'
+        android:layout_weight='1'>
+        <ImageView
+            android:id='@+id/live_action_icon'
+            android:layout_width='22dp'
+            android:layout_height='22dp'
+            android:contentDescription='@null'
+            android:duplicateParentState='true'
+            android:src='@drawable/ic_mic'
+            android:tint='@color/kit_on_filled' />
+        <ProgressBar
+            android:id='@+id/live_action_progress'
+            style='?android:attr/progressBarStyleSmall'
+            android:layout_width='22dp'
+            android:layout_height='22dp'
+            android:indeterminateTint='@color/on_surface_variant'
+            android:visibility='gone' />
+        <TextView
+            android:id='@+id/live_action_text'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginStart='10dp'
+            android:duplicateParentState='true'
+            android:fontFamily='sans-serif-medium'
+            android:text='@string/action_start'
+            android:textColor='@color/kit_on_filled'
+            android:textSize='16sp' />
+    </LinearLayout>
+</LinearLayout>

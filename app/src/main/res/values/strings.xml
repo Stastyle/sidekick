@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name='app_name'>Smart Live</string>
+    <string name='timer_zero' translatable='false'>00:00</string>
+
+    <string name='nav_live'>Live</string>
+    <string name='nav_meetings'>Meetings</string>
+    <string name='nav_settings'>Settings</string>
+
+    <string name='live_subtitle'>Live transcript and insights as people speak</string>
+    <string name='status_ready'>Ready</string>
+    <string name='status_connecting'>Connecting…</string>
+    <string name='status_recording'>Recording</string>
+    <string name='status_paused'>Paused</string>
+    <string name='status_reconnecting'>Reconnecting…</string>
+    <string name='status_finishing'>Finishing…</string>
+    <string name='action_start'>Start recording</string>
+    <string name='action_stop'>End meeting</string>
+    <string name='action_finishing'>Finishing and processing…</string>
+    <string name='cd_pause'>Pause</string>
+    <string name='cd_resume'>Resume</string>
+    <string name='tab_transcript'>Transcript</string>
+    <string name='tab_insights'>Insights</string>
+    <string name='tab_summary'>Summary</string>
+    <string name='empty_live_title'>Ready when you are</string>
+    <string name='empty_live_body'>Start recording and the transcript appears here as people speak.</string>
+    <string name='listening_title'>Listening…</string>
+    <string name='listening_body'>The first words appear here in a moment.</string>
+    <string name='empty_insights_title'>Insights appear here</string>
+    <string name='empty_insights_body'>Every part of the conversation is analyzed as it ends: key points, action items and fact checks.</string>
+    <string name='insights_off_body'>Segment processing is turned off in Settings.</string>
+    <string name='banner_key_title'>Add your Gemini API key</string>
+    <string name='banner_key_body'>Smart Live works with your own key from Google AI Studio.</string>
+    <string name='banner_key_action'>Open settings</string>
+    <string name='banner_error_title'>Recording stopped</string>
+    <string name='stop_title'>End this meeting?</string>
+    <string name='stop_message'>The recording stops, the last part is processed and the meeting is saved.</string>
+    <string name='mic_denied'>Microphone permission is needed to record.</string>
+    <string name='open_app_settings'>App settings</string>
+    <string name='no_speech'>No speech was picked up, so nothing was saved.</string>
+    <string name='meeting_saved'>Meeting saved</string>
+
+    <string name='seg_processing'>Analyzing this part…</string>
+    <string name='seg_failed'>This part was not analyzed</string>
+    <string name='seg_checking'>Checking the facts…</string>
+    <string name='check_failed'>The fact check did not finish.</string>
+    <string name='retry'>Try again</string>
+    <string name='label_insights'>Insights</string>
+    <string name='label_actions'>Action items</string>
+    <string name='label_decisions'>Decisions</string>
+    <string name='label_questions'>Open questions</string>
+    <string name='label_facts'>Fact check</string>
+    <string name='label_key_points'>Key points</string>
+    <string name='verdict_correct'>Correct</string>
+    <string name='verdict_incorrect'>Inaccurate</string>
+    <string name='verdict_partly'>Partly correct</string>
+    <string name='verdict_unverified'>Not verified</string>
+    <string name='correction_fmt'>Correction: %s</string>
+    <string name='owner_fmt'>%1$s · %2$s</string>
+
+    <string name='meetings_title'>Meetings</string>
+    <string name='meetings_subtitle'>Your recorded meetings, kept on this phone</string>
+    <string name='empty_meetings_title'>No meetings yet</string>
+    <string name='empty_meetings_body'>Record your first meeting and it is saved here with its transcript and insights.</string>
+    <string name='empty_meetings_action'>Record a meeting</string>
+    <string name='meeting_untitled'>Meeting · %s</string>
+    <string name='meta_insights'>%d insights</string>
+    <string name='meta_checks'>%d fact checks</string>
+    <string name='delete'>Delete</string>
+    <string name='delete_title'>Delete this meeting?</string>
+    <string name='delete_message'>Its transcript, insights and audio are removed from this phone.</string>
+    <string name='deleted'>Meeting deleted</string>
+    <string name='cd_back'>Back</string>
+    <string name='cd_share'>Share</string>
+    <string name='cd_copy'>Copy the transcript</string>
+    <string name='cd_play'>Play</string>
+    <string name='cd_show_key'>Show or hide the key</string>
+    <string name='copied'>Copied</string>
+    <string name='share_title'>Share the meeting</string>
+    <string name='summary_generate'>Write a summary</string>
+    <string name='summary_generating'>Writing the summary…</string>
+    <string name='summary_empty_body'>A summary pulls the whole meeting together: key points, decisions and action items.</string>
+    <string name='summary_failed'>The summary was not written.</string>
+    <string name='no_transcript'>Nothing was transcribed in this meeting.</string>
+    <string name='no_insights'>There are no insights for this meeting.</string>
+    <string name='variant_corrected'>Corrected</string>
+    <string name='variant_raw'>As heard</string>
+    <string name='meeting_missing'>This meeting is no longer on the phone.</string>
+
+    <string name='settings_title'>Settings</string>
+    <string name='settings_subtitle'>Your key, the models and what happens to each part of the conversation</string>
+    <string name='sec_connection'>Gemini connection</string>
+    <string name='field_api_key'>API key</string>
+    <string name='hint_api_key'>Paste your key</string>
+    <string name='help_api_key'>Kept encrypted on this phone and sent only to the Gemini API of Google.</string>
+    <string name='btn_get_key'>Get a key</string>
+    <string name='btn_test'>Test connection</string>
+    <string name='test_running'>Checking…</string>
+    <string name='test_ok'>Connected. Both models are available.</string>
+    <string name='test_no_key'>Paste a key first.</string>
+    <string name='test_model_fmt'>%1$s: %2$s</string>
+    <string name='sec_transcription'>Live transcription</string>
+    <string name='field_live_model'>Transcription model</string>
+    <string name='field_language'>Spoken language</string>
+    <string name='lang_auto'>Automatic</string>
+    <string name='lang_he' translatable='false'>עברית</string>
+    <string name='lang_en' translatable='false'>English</string>
+    <string name='lang_both' translatable='false'>עברית + English</string>
+    <string name='field_mode'>Transcript style</string>
+    <string name='mode_verbatim'>Word for word</string>
+    <string name='mode_smart'>Smart, cleaned up</string>
+    <string name='field_vocab'>Names and terms</string>
+    <string name='hint_vocab'>Names, products and jargon, separated by commas</string>
+    <string name='help_vocab'>Helps the transcription spell them right.</string>
+    <string name='sec_processing'>Segment processing</string>
+    <string name='field_analysis_model'>Analysis model</string>
+    <string name='field_segment'>Analyze every</string>
+    <string name='seg_30'>30 sec</string>
+    <string name='seg_60'>1 min</string>
+    <string name='seg_120'>2 min</string>
+    <string name='sw_insights'>Insights and corrected transcript</string>
+    <string name='sw_factcheck'>Fact check</string>
+    <string name='sw_search'>Verify with Google Search</string>
+    <string name='sw_summary'>Summary when the meeting ends</string>
+    <string name='field_out_lang'>Insights language</string>
+    <string name='out_auto'>As spoken</string>
+    <string name='sec_recording'>Recording</string>
+    <string name='sw_save_audio'>Keep the audio</string>
+    <string name='sw_keep_on'>Keep the screen on while recording</string>
+    <string name='sec_privacy'>Where your data goes</string>
+    <string name='privacy_body'>Audio is streamed to the Gemini Live API of Google for transcription, and the transcript text is sent to the Gemini API for analysis and fact checks. Nothing goes anywhere else. Meetings are stored only on this phone.</string>
+    <string name='about_version'>Smart Live v%1$s · build %2$d</string>
+
+    <string name='notif_channel'>Recording</string>
+    <string name='notif_title'>Smart Live is recording</string>
+    <string name='notif_text'>Tap to open the live transcript</string>
+    <string name='notif_finishing'>Finishing the meeting…</string>
+    <string name='notif_stop'>End meeting</string>
+
+    <string name='err_mic'>The microphone could not be opened. Another app may be using it.</string>
+    <string name='err_key'>Google did not accept the API key. Check it in Settings.</string>
+    <string name='err_model'>The transcription model was not accepted: %s</string>
+    <string name='err_network'>No connection to Google. Check the internet and try again.</string>
+    <string name='err_live'>Live transcription stopped: %s</string>
+    <string name='err_generic'>Something went wrong. Try again.</string>
+</resources>

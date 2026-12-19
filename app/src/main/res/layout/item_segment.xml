@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- One processed part of the meeting: topic, time, summary, then insights, actions, decisions, questions and fact checks. -->
+<LinearLayout xmlns:android='http://schemas.android.com/apk/res/android'
+    style='@style/Card'
+    android:layout_width='match_parent'
+    android:layout_height='wrap_content'
+    android:layout_marginBottom='@dimen/list_gap'
+    android:orientation='vertical'>
+
+    <LinearLayout
+        android:layout_width='match_parent'
+        android:layout_height='wrap_content'
+        android:gravity='center_vertical'
+        android:orientation='horizontal'>
+        <ImageView
+            android:id='@+id/seg_icon'
+            style='@style/Tile'
+            android:contentDescription='@null'
+            android:src='@drawable/ic_sparkle' />
+        <LinearLayout
+            android:layout_width='0dp'
+            android:layout_height='wrap_content'
+            android:layout_marginStart='14dp'
+            android:layout_weight='1'
+            android:orientation='vertical'>
+            <TextView
+                android:id='@+id/seg_title'
+                style='@style/Text.Label'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:textSize='16sp' />
+            <TextView
+                android:id='@+id/seg_time'
+                style='@style/Text.Caption'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='2dp'
+                android:fontFeatureSettings='tnum'
+                android:textDirection='ltr' />
+        </LinearLayout>
+        <ProgressBar
+            android:id='@+id/seg_progress'
+            style='?android:attr/progressBarStyleSmall'
+            android:layout_width='22dp'
+            android:layout_height='22dp'
+            android:layout_marginStart='@dimen/space_s'
+            android:indeterminateTint='@color/primary_text'
+            android:visibility='gone' />
+    </LinearLayout>
+
+    <TextView
+        android:id='@+id/seg_summary'
+        style='@style/Text.BodySmall'
+        android:layout_width='match_parent'
+        android:layout_height='wrap_content'
+        android:layout_marginTop='@dimen/space_s' />
+
+    <LinearLayout
+        android:id='@+id/seg_body'
+        android:layout_width='match_parent'
+        android:layout_height='wrap_content'
+        android:orientation='vertical' />
+
+    <LinearLayout
+        android:id='@+id/seg_error'
+        android:layout_width='match_parent'
+        android:layout_height='wrap_content'
+        android:layout_marginTop='@dimen/space_s'
+        android:gravity='center_vertical'
+        android:orientation='horizontal'
+        android:visibility='gone'>
+        <TextView
+            android:id='@+id/seg_error_text'
+            style='@style/Text.Caption'
+            android:layout_width='0dp'
+            android:layout_height='wrap_content'
+            android:layout_weight='1'
+            android:textColor='@color/error' />
+        <Button
+            android:id='@+id/seg_retry'
+            style='@style/Button.Tonal'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:layout_marginStart='@dimen/space_s'
+            android:minHeight='48dp'
+            android:text='@string/retry' />
+    </LinearLayout>
+</LinearLayout>

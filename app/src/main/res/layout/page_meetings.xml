@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android='http://schemas.android.com/apk/res/android'
+    android:id='@+id/page_meetings'
+    android:layout_width='match_parent'
+    android:layout_height='match_parent'
+    android:clipToPadding='false'
+    android:fillViewport='true'
+    android:scrollbars='none'
+    android:visibility='gone'>
+
+    <LinearLayout
+        android:id='@+id/meetings_content'
+        android:layout_width='match_parent'
+        android:layout_height='wrap_content'
+        android:orientation='vertical'
+        android:paddingStart='@dimen/screen_padding'
+        android:paddingTop='@dimen/space_m'
+        android:paddingEnd='@dimen/screen_padding'
+        android:paddingBottom='@dimen/nav_clearance'>
+
+        <TextView
+            style='@style/Text.Headline'
+            android:layout_width='wrap_content'
+            android:layout_height='wrap_content'
+            android:text='@string/meetings_title' />
+        <TextView
+            style='@style/Text.Body'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:text='@string/meetings_subtitle' />
+
+        <LinearLayout
+            android:id='@+id/meetings_loading'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_l'
+            android:orientation='vertical'>
+            <View
+                android:layout_width='match_parent'
+                android:layout_height='@dimen/list_item_height'
+                android:layout_marginBottom='@dimen/list_gap'
+                android:alpha='0.7'
+                android:background='@drawable/kit_section' />
+            <View
+                android:layout_width='match_parent'
+                android:layout_height='@dimen/list_item_height'
+                android:layout_marginBottom='@dimen/list_gap'
+                android:alpha='0.45'
+                android:background='@drawable/kit_section' />
+            <View
+                android:layout_width='match_parent'
+                android:layout_height='@dimen/list_item_height'
+                android:alpha='0.25'
+                android:background='@drawable/kit_section' />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id='@+id/meetings_list'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_l'
+            android:orientation='vertical'
+            android:visibility='gone' />
+
+        <LinearLayout
+            android:id='@+id/meetings_empty'
+            style='@style/Section'
+            android:layout_width='match_parent'
+            android:layout_height='wrap_content'
+            android:layout_marginTop='@dimen/space_l'
+            android:gravity='center_horizontal'
+            android:padding='@dimen/space_l'
+            android:visibility='gone'>
+            <ImageView
+                style='@style/Tile.Sky'
+                android:layout_width='56dp'
+                android:layout_height='56dp'
+                android:contentDescription='@null'
+                android:padding='14dp'
+                android:src='@drawable/ic_text' />
+            <TextView
+                style='@style/Text.Subtitle'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:gravity='center'
+                android:text='@string/empty_meetings_title' />
+            <TextView
+                style='@style/Text.BodySmall'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_xs'
+                android:gravity='center'
+                android:text='@string/empty_meetings_body' />
+            <Button
+                android:id='@+id/meetings_empty_action'
+                android:layout_width='wrap_content'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_m'
+                android:text='@string/empty_meetings_action' />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
