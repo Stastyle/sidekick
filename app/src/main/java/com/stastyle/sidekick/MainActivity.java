@@ -635,16 +635,22 @@ public class MainActivity extends Activity implements LiveSession.Listener, Segm
             segment.check(seconds <= 30 ? R.id.set_seg_30 : seconds >= 120 ? R.id.set_seg_120 : R.id.set_seg_60);
         }
         segmentWarning.setVisibility(Segmenter.isFast(seconds) ? View.VISIBLE : View.GONE);
+        // clearCheck() reports the button it unchecks as checked once more, so the other row is cleared under a guard
+        final boolean[] clearing = {false};
         segment.setOnCheckedChangeListener((g, id) -> {
-            if (id == View.NO_ID) return;
+            if (id == View.NO_ID || clearing[0]) return;
             Prefs.put(this, "segment_seconds", id == R.id.set_seg_30 ? 30 : id == R.id.set_seg_120 ? 120 : 60);
+            clearing[0] = true;
             segmentFast.clearCheck();
+            clearing[0] = false;
             segmentWarning.setVisibility(View.GONE);
         });
         segmentFast.setOnCheckedChangeListener((g, id) -> {
-            if (id == View.NO_ID) return;
+            if (id == View.NO_ID || clearing[0]) return;
             Prefs.put(this, "segment_seconds", id == R.id.set_seg_5 ? 5 : id == R.id.set_seg_10 ? 10 : 15);
+            clearing[0] = true;
             segment.clearCheck();
+            clearing[0] = false;
             segmentWarning.setVisibility(View.VISIBLE);
         });
 

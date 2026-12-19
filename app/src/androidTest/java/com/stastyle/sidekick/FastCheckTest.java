@@ -15,7 +15,6 @@ import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import org.json.JSONObject;
@@ -222,17 +221,14 @@ public class FastCheckTest {
             final RadioButton thirty = a.findViewById(R.id.set_seg_30), minute = a.findViewById(R.id.set_seg_60);
             assertTrue("5 s is offered", five.getVisibility() == View.VISIBLE);
 
-            // a known start: the screen may be one opened earlier with another length checked
+            // from a full length to a fast one: clearing the other row must not undo the choice
             StudioTest.click(thirty);
             assertTrue("30 s chosen", await(() -> Prefs.segmentSeconds(app) == 30, 2000));
             assertTrue("no warning at 30 s", await(() -> warning.getVisibility() == View.GONE, 2000));
 
             StudioTest.click(five);
-            final RadioGroup fastGroup = a.findViewById(R.id.set_segment_fast);
-            assertTrue("5 s chosen: seconds " + Prefs.segmentSeconds(app) + ", five checked " + five.isChecked()
-                            + ", enabled " + five.isEnabled() + ", group " + fastGroup.getCheckedRadioButtonId() + " vs " + five.getId()
-                            + ", parent " + (five.getParent() == fastGroup) + ", thirty " + thirty.isChecked(),
-                    await(() -> Prefs.segmentSeconds(app) == 5, 2000));
+            assertTrue("5 s chosen", await(() -> Prefs.segmentSeconds(app) == 5, 2000));
+            assertTrue("5 s stays checked", five.isChecked());
             assertTrue("the warning shows", await(() -> warning.getVisibility() == View.VISIBLE, 2000));
             assertFalse("one choice only", thirty.isChecked() || minute.isChecked());
             assertTrue(((TextView) warning).getText().toString().contains("AI Studio"));
@@ -243,6 +239,7 @@ public class FastCheckTest {
             StudioTest.click(minute);
             assertTrue("back to a minute", await(() -> Prefs.segmentSeconds(app) == 60, 2000));
             assertTrue("no warning", await(() -> warning.getVisibility() == View.GONE, 2000));
+            assertTrue("a minute stays checked", minute.isChecked());
             assertFalse(five.isChecked() || fifteen.isChecked());
         } finally {
             Prefs.put(app, "segment_seconds", old);
