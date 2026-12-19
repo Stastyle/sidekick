@@ -313,6 +313,39 @@
                     android:minHeight='48dp'
                     android:text='@string/seg_120' />
             </RadioGroup>
+            <RadioGroup
+                android:id='@+id/set_segment_fast'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:layout_marginTop='@dimen/space_s'
+                android:orientation='horizontal'>
+                <RadioButton
+                    android:id='@+id/set_seg_5'
+                    style='@style/Segment.Start'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/seg_5' />
+                <RadioButton
+                    android:id='@+id/set_seg_10'
+                    style='@style/Segment.Middle'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/seg_10' />
+                <RadioButton
+                    android:id='@+id/set_seg_15'
+                    style='@style/Segment.End'
+                    android:layout_height='wrap_content'
+                    android:minHeight='48dp'
+                    android:text='@string/seg_15' />
+            </RadioGroup>
+            <TextView
+                android:id='@+id/set_seg_warning'
+                style='@style/Text.Helper'
+                android:layout_width='match_parent'
+                android:layout_height='wrap_content'
+                android:textColor='@color/item_amber'
+                android:text='@string/seg_fast_warning'
+                android:visibility='gone' />
 
             <TextView
                 style='@style/Text.FieldLabel'

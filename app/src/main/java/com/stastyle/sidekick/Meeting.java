@@ -49,6 +49,8 @@ public final class Meeting {
         public final ArrayList<Check> checks = new ArrayList<>();
         public final ArrayList<Source> sources = new ArrayList<>();
         public int state = NEW, checkState = NEW;
+        /** A short segment that only gets a quick fact check (see Segmenter.isFast). */
+        public boolean fast;
         /** Goes up on every change, so a screen knows when to draw the card again. Not saved. */
         public int rev;
 
@@ -126,7 +128,7 @@ public final class Meeting {
             JSONObject j = new JSONObject();
             j.put("i", s.index).put("s", s.startMs).put("e", s.endMs).put("raw", s.raw).put("corrected", s.corrected)
                     .put("title", s.title).put("summary", s.summary).put("error", s.error)
-                    .put("state", s.state).put("checkState", s.checkState)
+                    .put("state", s.state).put("checkState", s.checkState).put("fast", s.fast)
                     .put("checkError", s.checkError).put("checkNote", s.checkNote)
                     .put("insights", new JSONArray(s.insights)).put("decisions", new JSONArray(s.decisions))
                     .put("questions", new JSONArray(s.questions)).put("actions", actionsJson(s.actions));
@@ -183,6 +185,7 @@ public final class Meeting {
             s.error = j.optString("error", "");
             s.state = j.optInt("state", NEW);
             s.checkState = j.optInt("checkState", NEW);
+            s.fast = j.optBoolean("fast", false);
             s.checkError = j.optString("checkError", "");
             s.checkNote = j.optString("checkNote", "");
             // A job that was cut off (the app was closed) can be run again from the card.

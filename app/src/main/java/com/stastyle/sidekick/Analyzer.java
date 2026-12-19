@@ -33,6 +33,11 @@ final class Analyzer {
         Gemini.FactResult factCheck(List<String> claims) throws Exception;
 
         Meeting.Summary summarize(String transcript) throws Exception;
+
+        /** The quick check of a fast segment; an empty result means there was nothing to check. */
+        default Gemini.FactResult fastCheck(String earlier, String segment) throws Exception {
+            return new Gemini.FactResult();
+        }
     }
 
     /** Tests only; null in the app. */
@@ -42,6 +47,12 @@ final class Analyzer {
     private static final ExecutorService CHECK = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final ArrayList<Listener> LISTENERS = new ArrayList<>();
+
+    /** Quick checks sent and not answered yet. Main thread. */
+    private static int fastRunning;
+    /** Quick checks that failed in a row, and until when the next one waits. */
+    private static int fastFailures;
+    private static volatile long fastPausedUntil;
 
     private Analyzer() {}
 
@@ -67,6 +78,10 @@ final class Analyzer {
         final String key = Prefs.apiKey(app), model = Prefs.analysisModel(app), language = Prefs.outputLanguageName(app);
         final boolean facts = Prefs.factCheck(app), search = Prefs.search(app);
         if (seg.state == Meeting.RUNNING || seg.checkState == Meeting.RUNNING) return;
+        if (seg.fast) {
+            fast(app, m, seg, key, model, language, facts, search);
+            return;
+        }
         if (seg.state == Meeting.DONE && seg.checkState == Meeting.FAILED && !seg.claims.isEmpty()) {
             check(app, m, seg, key, model, language, search);
             changed(app, m);
@@ -107,6 +122,101 @@ final class Analyzer {
                 changed(app, m);
             });
         });
+    }
+
+    /**
+     * A quick check is running, or Gemini refused the last one and the next waits. Meanwhile the recording keeps
+     * the new words, so they go with the next part instead of a request of their own. Main thread.
+     */
+    static boolean fastBusy() {
+        return fastRunning > 0 || fastWaiting();
+    }
+
+    /** Gemini refused or failed the last quick check, and the next one waits a little (for the status pill). */
+    static boolean fastWaiting() {
+        return System.currentTimeMillis() < fastPausedUntil;
+    }
+
+    /**
+     * The quick check of a fast segment: its checkable statements and their verdicts in one request, with the end
+     * of the earlier parts for context. A part with nothing that looks like a fact is not sent at all.
+     */
+    private static void fast(final Context app, final Meeting m, final Meeting.Seg seg, final String key, final String model,
+                             final String language, boolean facts, final boolean search) {
+        seg.error = "";
+        seg.checkNote = "";
+        seg.checks.clear();
+        seg.sources.clear();
+        if (!facts || !FastCheck.worthChecking(seg.raw)) {
+            seg.state = Meeting.DONE;
+            seg.rev++;
+            changed(app, m);
+            return;
+        }
+        final String raw = seg.raw, earlier = FastCheck.earlier(m, seg.index);
+        final int index = seg.index;
+        seg.state = Meeting.RUNNING;
+        seg.rev++;
+        m.pendingJobs++;
+        fastRunning++;
+        changed(app, m);
+        ANALYZE.execute(() -> {
+            long wait = fastPausedUntil - System.currentTimeMillis();
+            if (wait > 0) {
+                try {
+                    Thread.sleep(Math.min(wait, FastCheck.MAX_BACKOFF_MS));
+                } catch (InterruptedException ignored) {
+                }
+            }
+            FactChecker.Outcome outcome = null;
+            String error = null;
+            try {
+                Backend fake = testBackend;
+                if (fake != null) {
+                    outcome = new FactChecker.Outcome();
+                    outcome.result = fake.fastCheck(earlier, raw);
+                } else {
+                    outcome = FactChecker.fastCheck(key, model, language, earlier, raw, search);
+                }
+            } catch (Exception e) {
+                outcome = null;
+                error = reason(e);
+                Log.w(TAG, "quick check of part " + index + " failed: " + error);
+            }
+            final FactChecker.Outcome o = outcome;
+            final String err = error;
+            MAIN.post(() -> {
+                fastRunning--;
+                if (o != null && o.result != null) {
+                    seg.checks.addAll(o.result.checks);
+                    seg.sources.addAll(o.result.sources);
+                    seg.checkNote = o.result.checks.isEmpty() ? "" : o.note;
+                    seg.state = Meeting.DONE;
+                    if (fastFailures > 0) {
+                        fastFailures = 0;
+                        fastPausedUntil = 0;
+                        LiveSession.changed(LiveSession.CH_STATE);
+                    }
+                } else {
+                    seg.state = Meeting.FAILED;
+                    seg.error = err == null ? "" : err;
+                    fastFailures++;
+                    long backoff = FastCheck.backoffMs(fastFailures);
+                    fastPausedUntil = System.currentTimeMillis() + backoff;
+                    LiveSession.changed(LiveSession.CH_STATE);
+                    MAIN.postDelayed(() -> LiveSession.changed(LiveSession.CH_STATE), backoff + 50);
+                }
+                seg.rev++;
+                m.pendingJobs--;
+                changed(app, m);
+            });
+        });
+    }
+
+    /** Forgets earlier refusals; for tests. */
+    static void resetFast() {
+        fastFailures = 0;
+        fastPausedUntil = 0;
     }
 
     /** Checks the claims of a segment. A check that fails keeps its reason, and the card offers to run it again. */

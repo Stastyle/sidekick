@@ -306,7 +306,13 @@ public class MainActivity extends Activity implements LiveSession.Listener, Segm
             label = R.string.status_ready;
             dot = R.color.on_surface_variant;
         }
-        status.setText(label);
+        // A quick check was refused (often the rate limit of a free key): the next one waits a little.
+        if (!idle && !finishing && Analyzer.fastWaiting()) {
+            status.setText(getString(label) + " · " + getString(R.string.status_ai_wait));
+            dot = R.color.item_amber;
+        } else {
+            status.setText(label);
+        }
         status.setCompoundDrawableTintList(ColorStateList.valueOf(getColor(dot)));
         if (s == LiveSession.RECORDING) {
             if (pulse == null) pulse = Brand.pulse(status);
@@ -407,7 +413,7 @@ public class MainActivity extends Activity implements LiveSession.Listener, Segm
                 SegmentCards.bind(segCards.get(i), s, this);
                 segRevs.set(i, s.rev);
             }
-            if (s.state != Meeting.NEW) visible++;
+            if (SegmentCards.shows(s)) visible++;
         }
         insightsEmpty.setVisibility(visible == 0 ? View.VISIBLE : View.GONE);
         insightsEmptyBody.setText(Prefs.insights(this) ? R.string.empty_insights_body : R.string.insights_off_body);
@@ -618,11 +624,29 @@ public class MainActivity extends Activity implements LiveSession.Listener, Segm
         mode.check(Prefs.smartMode(this) ? R.id.set_mode_smart : R.id.set_mode_verbatim);
         mode.setOnCheckedChangeListener((g, id) -> Prefs.put(this, "smart_mode", id == R.id.set_mode_smart));
 
-        RadioGroup segment = findViewById(R.id.set_segment);
+        // Two rows, one choice: the full analysis (30 s and up) and the quick fact check (5 to 15 s).
+        final RadioGroup segment = findViewById(R.id.set_segment);
+        final RadioGroup segmentFast = findViewById(R.id.set_segment_fast);
+        final View segmentWarning = findViewById(R.id.set_seg_warning);
         int seconds = Prefs.segmentSeconds(this);
-        segment.check(seconds <= 30 ? R.id.set_seg_30 : seconds >= 120 ? R.id.set_seg_120 : R.id.set_seg_60);
-        segment.setOnCheckedChangeListener((g, id) ->
-                Prefs.put(this, "segment_seconds", id == R.id.set_seg_30 ? 30 : id == R.id.set_seg_120 ? 120 : 60));
+        if (Segmenter.isFast(seconds)) {
+            segmentFast.check(seconds <= 5 ? R.id.set_seg_5 : seconds <= 10 ? R.id.set_seg_10 : R.id.set_seg_15);
+        } else {
+            segment.check(seconds <= 30 ? R.id.set_seg_30 : seconds >= 120 ? R.id.set_seg_120 : R.id.set_seg_60);
+        }
+        segmentWarning.setVisibility(Segmenter.isFast(seconds) ? View.VISIBLE : View.GONE);
+        segment.setOnCheckedChangeListener((g, id) -> {
+            if (id == View.NO_ID) return;
+            Prefs.put(this, "segment_seconds", id == R.id.set_seg_30 ? 30 : id == R.id.set_seg_120 ? 120 : 60);
+            segmentFast.clearCheck();
+            segmentWarning.setVisibility(View.GONE);
+        });
+        segmentFast.setOnCheckedChangeListener((g, id) -> {
+            if (id == View.NO_ID) return;
+            Prefs.put(this, "segment_seconds", id == R.id.set_seg_5 ? 5 : id == R.id.set_seg_10 ? 10 : 15);
+            segment.clearCheck();
+            segmentWarning.setVisibility(View.VISIBLE);
+        });
 
         RadioGroup out = findViewById(R.id.set_out_lang);
         String language = Prefs.outputLanguage(this);

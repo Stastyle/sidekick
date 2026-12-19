@@ -64,6 +64,16 @@ final class Gemini {
             + CHECK_FORMAT
             + "Use unverified whenever you are not sure or the fact may have changed recently. Write correction and explanation in {LANG}.";
 
+    private static final String FAST_PROMPT = "You are a live fact checker for a meeting. You receive the end of what was said before (EARLIER, for context only) and the NEW PART. Both come from automatic speech recognition and may contain recognition errors and mixed languages.
+
+"
+            + "Find in the NEW PART only factual statements that can be checked against public knowledge (numbers, dates, prices, technical facts, facts about companies, people, products, laws, science or history), at most 3, and verify each one {HOW}. "
+            + "Use EARLIER only to understand a sentence that began before the new part; never check a statement that is wholly in EARLIER. Skip a sentence that is cut off at the end of the new part (it comes again with the next part). Skip opinions, plans, questions and private or internal information.
+
+"
+            + "Return ONLY a JSON array, with no markdown and no other text: one object per statement, with the keys claim (the statement as one standalone sentence, in the language that was spoken), verdict (one of: correct, incorrect, partly, unverified), correction (the accurate fact in one sentence, or an empty string when the verdict is correct) and explanation (one short sentence with the evidence). "
+            + "Return [] when the new part has nothing to check. Use unverified when you cannot settle it. Write correction and explanation in {LANG}.";
+
     private static final String SUMMARY_PROMPT = "You write the final summary of a meeting from its transcript, which was made by automatic speech recognition and may contain errors. Return a JSON object with these keys:\n"
             + "- title: a short meeting title of at most 8 words.\n"
             + "- summary: one paragraph of 3 to 6 sentences.\n"
@@ -132,6 +142,35 @@ final class Gemini {
             JSONObject response = generate(key, model, body(system, user.toString(), null, search));
             FactResult r = new FactResult();
             parseChecks(text(response), claims, r.checks);
+            parseSources(response, r.sources);
+            return r;
+        } catch (JSONException e) {
+            throw new ApiException(-1, "Gemini answered in an unexpected format");
+        }
+    }
+
+    /**
+     * Worker thread. The quick check of a fast segment: finds the checkable statements of the new part and checks
+     * them in one request. earlier is the end of what was said before, so a sentence cut in two is read whole.
+     * An empty result means there was nothing to check.
+     */
+    static FactResult fastCheck(String key, String model, String language, String earlier, String segment, boolean search)
+            throws ApiException {
+        String user = "Today is " + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".
+
+"
+                + "EARLIER (context only, do not check):
+" + (earlier == null || earlier.isEmpty() ? "(nothing yet)" : earlier)
+                + "
+
+NEW PART (check only this):
+" + segment;
+        try {
+            String system = FAST_PROMPT.replace("{HOW}", search ? "with Google Search" : "from your own knowledge")
+                    .replace("{LANG}", language);
+            JSONObject response = generate(key, model, body(system, user, null, search));
+            FactResult r = new FactResult();
+            parseChecks(text(response), new ArrayList<String>(), r.checks);
             parseSources(response, r.sources);
             return r;
         } catch (JSONException e) {

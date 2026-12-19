@@ -41,8 +41,21 @@ final class FactChecker {
                 s -> Gemini.factCheck(key, model, language, claims, topic, s));
     }
 
+    /** Worker thread. The quick check of a fast segment; an empty result means there was nothing to check. */
+    static Outcome fastCheck(final String key, final String model, final String language, final String earlier,
+                             final String segment, boolean search) throws Gemini.ApiException {
+        return check((key + '
+' + model).hashCode(), search, System.currentTimeMillis(), true,
+                s -> Gemini.fastCheck(key, model, language, earlier, segment, s));
+    }
+
     /** who = the key and model the pause belongs to; now = the clock in milliseconds. */
     static Outcome check(int who, boolean search, long now, Call call) throws Gemini.ApiException {
+        return check(who, search, now, false, call);
+    }
+
+    /** mayBeEmpty: no verdicts is a real answer (a fast segment with nothing to check), not a failure. */
+    static Outcome check(int who, boolean search, long now, boolean mayBeEmpty, Call call) throws Gemini.ApiException {
         Outcome o = new Outcome();
         boolean refused = false;
         if (search && who == pausedFor && now < pausedUntil) {
@@ -50,7 +63,7 @@ final class FactChecker {
         } else if (search) {
             try {
                 Gemini.FactResult grounded = call.run(true);
-                if (!grounded.checks.isEmpty()) {
+                if (mayBeEmpty || !grounded.checks.isEmpty()) {
                     o.result = grounded;
                     return o;
                 }
@@ -62,7 +75,7 @@ final class FactChecker {
             }
         }
         Gemini.FactResult plain = call.run(false);
-        if (plain.checks.isEmpty()) throw new Gemini.ApiException(-1, "Gemini returned no verdicts");
+        if (plain.checks.isEmpty() && !mayBeEmpty) throw new Gemini.ApiException(-1, "Gemini returned no verdicts");
         // Only search was refused (the same key just answered without it): leave search alone for a while.
         if (refused) {
             pausedFor = who;

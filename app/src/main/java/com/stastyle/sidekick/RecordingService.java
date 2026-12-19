@@ -38,6 +38,8 @@ public class RecordingService extends Service implements LiveTranscriber.Callbac
      * microphone permission and without the network.
      */
     static volatile String testUrl;
+    /** Tests only: fully analyzed parts of this many seconds, shorter than Settings offers; 0 in the app. */
+    static volatile int testFullSeconds;
 
     private static final String CHANNEL = "recording";
     private static final int NOTIFICATION = 7;
@@ -129,7 +131,8 @@ public class RecordingService extends Service implements LiveTranscriber.Callbac
         lastUtteranceEnd = 0;
         lastSave = System.currentTimeMillis();
         LiveSession.begin(m);
-        segmenter = new Segmenter(Prefs.segmentSeconds(this));
+        int fullSeconds = testFullSeconds;
+        segmenter = fullSeconds > 0 ? new Segmenter(fullSeconds, false) : new Segmenter(Prefs.segmentSeconds(this));
         String[] languages = Prefs.languageCodes(Prefs.language(this));
         boolean smart = Prefs.smartMode(this);
         ArrayList<String> vocabulary = Prefs.vocabularyList(Prefs.vocabulary(this));
@@ -345,11 +348,16 @@ public class RecordingService extends Service implements LiveTranscriber.Callbac
         LiveSession.changed(changes);
     }
 
-    /** Moves the segments that are ready into the meeting and sends them to analysis. */
+    /**
+     * Moves the segments that are ready into the meeting and sends them to analysis. Fast segments go one at a
+     * time: while a quick check runs (or waits after Gemini refused one), the new words stay in the segmenter
+     * and go with the next part.
+     */
     private boolean cutSegments(boolean force) {
         boolean any = false;
         Meeting.Seg s;
-        while ((s = segmenter.poll(LiveSession.recordedMs, force)) != null) {
+        while (!(segmenter.isFast() && !force && Analyzer.fastBusy())
+                && (s = segmenter.poll(LiveSession.recordedMs, force)) != null) {
             meeting.segments.add(s);
             meeting.dirty = true;
             any = true;
