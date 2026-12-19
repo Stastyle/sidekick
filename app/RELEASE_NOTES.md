@@ -2,7 +2,7 @@
 
 Version format: v1.xx.yy, where xx is the pull request number and yy the commit number within it.
 
-## Sidekick v1.02.01 (build 16)
+## Sidekick v1.02.06 (build 21)
 - Fast fact check: the segment length now also offers **5, 10 and 15 seconds** (a second row under 30 s / 1 min / 2 min in Settings). The default stays 1 min.
 - Short segments get a quick fact check only: one request finds the checkable statements of the new part and returns their verdict, correction and a short explanation, with Google Search when the search setting is on (and the existing fallback to the model's own knowledge). No key points, action items, decisions or questions for them; those stay for 30 s and longer and for the summary at the end.
 - Each quick check sends the end of what was said before as context only, and asks to judge only the new part, so a sentence cut in two is read whole; a sentence cut at the end waits for the next part.
