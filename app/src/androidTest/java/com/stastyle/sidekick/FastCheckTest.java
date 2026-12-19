@@ -15,6 +15,7 @@ import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import org.json.JSONObject;
@@ -227,7 +228,11 @@ public class FastCheckTest {
             assertTrue("no warning at 30 s", await(() -> warning.getVisibility() == View.GONE, 2000));
 
             StudioTest.click(five);
-            assertTrue("5 s chosen", await(() -> Prefs.segmentSeconds(app) == 5, 2000));
+            final RadioGroup fastGroup = a.findViewById(R.id.set_segment_fast);
+            assertTrue("5 s chosen: seconds " + Prefs.segmentSeconds(app) + ", five checked " + five.isChecked()
+                            + ", enabled " + five.isEnabled() + ", group " + fastGroup.getCheckedRadioButtonId() + " vs " + five.getId()
+                            + ", parent " + (five.getParent() == fastGroup) + ", thirty " + thirty.isChecked(),
+                    await(() -> Prefs.segmentSeconds(app) == 5, 2000));
             assertTrue("the warning shows", await(() -> warning.getVisibility() == View.VISIBLE, 2000));
             assertFalse("one choice only", thirty.isChecked() || minute.isChecked());
             assertTrue(((TextView) warning).getText().toString().contains("AI Studio"));
