@@ -11,5 +11,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Smart Live"
+rootProject.name = "Sidekick"
 include(":app")
