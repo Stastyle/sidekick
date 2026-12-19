@@ -13,6 +13,7 @@
     <string name='status_recording'>Recording</string>
     <string name='status_paused'>Paused</string>
     <string name='status_reconnecting'>Reconnecting…</string>
+    <string name='status_ai_wait'>AI busy</string>
     <string name='status_finishing'>Finishing…</string>
     <string name='action_start'>Start recording</string>
     <string name='action_stop'>End meeting</string>
@@ -43,6 +44,7 @@
     <string name='seg_processing'>Analyzing this part…</string>
     <string name='seg_failed'>This part was not analyzed</string>
     <string name='seg_checking'>Checking the facts…</string>
+    <string name='seg_fast_title'>Quick fact check</string>
     <string name='check_failed'>The fact check did not finish.</string>
     <string name='retry'>Try again</string>
     <string name='label_insights'>Insights</string>
@@ -118,6 +120,10 @@
     <string name='seg_30'>30 sec</string>
     <string name='seg_60'>1 min</string>
     <string name='seg_120'>2 min</string>
+    <string name='seg_5'>5 sec</string>
+    <string name='seg_10'>10 sec</string>
+    <string name='seg_15'>15 sec</string>
+    <string name='seg_fast_warning'>5 to 15 seconds: a quick fact check only, without key points or action items (those come in the summary at the end). It makes many more API calls and may hit the rate limit of a free AI Studio key.</string>
     <string name='sw_insights'>Insights and corrected transcript</string>
     <string name='sw_factcheck'>Fact check</string>
     <string name='sw_search'>Verify with Google Search</string>

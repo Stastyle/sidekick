@@ -48,12 +48,13 @@ final class Export {
 
         boolean any = false;
         for (Meeting.Seg s : m.segments) {
-            if (s.state != Meeting.DONE) continue;
+            if (s.state != Meeting.DONE || (s.fast && s.checks.isEmpty())) continue;
             if (!any) {
                 section(b, c.getString(R.string.tab_insights));
                 any = true;
             }
-            b.append("\n[").append(Fmt.clock(s.startMs)).append(" - ").append(Fmt.clock(s.endMs)).append("] ").append(s.title).append('\n');
+            String name = s.title.isEmpty() && s.fast ? c.getString(R.string.seg_fast_title) : s.title;
+            b.append("\n[").append(Fmt.clock(s.startMs)).append(" - ").append(Fmt.clock(s.endMs)).append("] ").append(name).append('\n');
             if (!s.summary.isEmpty()) b.append(s.summary).append('\n');
             list(b, c.getString(R.string.label_insights), s.insights);
             list(b, c.getString(R.string.label_actions), SegmentCards.actionLines(c, s.actions));

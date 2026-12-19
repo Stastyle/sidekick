@@ -10,8 +10,8 @@ android {
         applicationId = "com.stastyle.sidekick"
         minSdk = 26
         targetSdk = 35
-        versionCode = 14
-        versionName = "1.01.01"
+        versionCode = 21
+        versionName = "1.02.06"
         testInstrumentationRunner = "com.stastyle.sidekick.test.StudioTestRunner"
     }
 

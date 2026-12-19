@@ -2,6 +2,15 @@
 
 Version format: v1.xx.yy, where xx is the pull request number and yy the commit number within it.
 
+## Sidekick v1.02.06 (build 21)
+- Fast fact check: the segment length now also offers **5, 10 and 15 seconds** (a second row under 30 s / 1 min / 2 min in Settings). The default stays 1 min.
+- Short segments get a quick fact check only: one request finds the checkable statements of the new part and returns their verdict, correction and a short explanation, with Google Search when the search setting is on (and the existing fallback to the model's own knowledge). No key points, action items, decisions or questions for them; those stay for 30 s and longer and for the summary at the end.
+- Each quick check sends the end of what was said before as context only, and asks to judge only the new part, so a sentence cut in two is read whole; a sentence cut at the end waits for the next part.
+- A part with no sign of a fact (fewer than 4 words, or no number, date, name, Latin term or fact words in Hebrew or English) is skipped locally, with no request and no cost. A quick check that finds nothing shows no card.
+- Never two quick checks at once: while one runs, the new words wait and go with the next part. When a check fails (for example HTTP 429 from a free key), the next one waits 5, 10, 20, 40 and then 60 s; the status pill says "AI busy" meanwhile and the failed part keeps its retry button. The transcript is never lost.
+- Settings shows a short warning when 5 to 15 s is chosen: many more API calls, may hit the rate limit of a free AI Studio key.
+- Quick fact checks with nothing to check are left out of shared text.
+
 ## Sidekick v1.01.01 (build 14)
 - Renamed Smart Live to **Sidekick**, with a new package: `com.stastyle.sidekick`. It installs as a new app next to the old one; meetings and settings are not carried over.
 - Source moved out of Touchless Studio into the public GitHub repo Stastyle/sidekick.

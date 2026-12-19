@@ -161,7 +161,8 @@ public class ServiceFlowTest {
         Activity launched = null;
         try {
             server.script = SCRIPT;
-            Prefs.put(app, "segment_seconds", 10);
+            Prefs.put(app, "segment_seconds", 60);
+            RecordingService.testFullSeconds = 10;
             Prefs.put(app, "insights", true);
             Prefs.put(app, "fact_check", true);
             Prefs.put(app, "search", true);
@@ -258,6 +259,7 @@ public class ServiceFlowTest {
             Thread.sleep(LOOK_MS * 6 / 10); // the list
         } finally {
             RecordingService.testUrl = null;
+            RecordingService.testFullSeconds = 0;
             Analyzer.testBackend = null;
             ((Application) app).unregisterActivityLifecycleCallbacks(watch);
             final String liveId = LiveSession.meeting == null ? null : LiveSession.meeting.id;

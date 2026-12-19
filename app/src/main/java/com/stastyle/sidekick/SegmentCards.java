@@ -35,10 +35,12 @@ final class SegmentCards {
         TextView summary = card.findViewById(R.id.seg_summary);
         LinearLayout body = card.findViewById(R.id.seg_body);
 
-        card.setVisibility(s.state == Meeting.NEW ? View.GONE : View.VISIBLE);
+        card.setVisibility(shows(s) ? View.VISIBLE : View.GONE);
         boolean failed = s.state == Meeting.FAILED;
         time.setText(Fmt.clock(s.startMs) + " – " + Fmt.clock(s.endMs));
-        title.setText(!s.title.isEmpty() ? s.title : c.getString(failed ? R.string.seg_failed : R.string.seg_processing));
+        int pending = failed ? R.string.seg_failed : s.fast && s.state == Meeting.DONE ? R.string.seg_fast_title
+                : s.fast ? R.string.seg_checking : R.string.seg_processing;
+        title.setText(!s.title.isEmpty() ? s.title : c.getString(pending));
         card.findViewById(R.id.seg_progress).setVisibility(
                 s.state == Meeting.RUNNING || s.checkState == Meeting.RUNNING ? View.VISIBLE : View.GONE);
         summary.setText(s.summary.isEmpty() ? Fmt.clip(s.raw, 160) : s.summary);
@@ -68,6 +70,12 @@ final class SegmentCards {
             ((TextView) card.findViewById(R.id.seg_error_text)).setText(s.error.isEmpty() ? c.getString(R.string.err_generic) : Fmt.clip(s.error, 180));
             card.findViewById(R.id.seg_retry).setOnClickListener(v -> host.onRetry(s));
         }
+    }
+
+    /** Whether a part has a card: once it was sent, except a quick check that found nothing to check. */
+    static boolean shows(Meeting.Seg s) {
+        if (s.state == Meeting.NEW) return false;
+        return !(s.fast && s.state == Meeting.DONE && s.checks.isEmpty());
     }
 
     /** Action items as lines: the task, and who owns it when that is known. */

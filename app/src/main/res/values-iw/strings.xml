@@ -10,6 +10,7 @@
     <string name='status_recording'>מקליט</string>
     <string name='status_paused'>מושהה</string>
     <string name='status_reconnecting'>מתחבר מחדש…</string>
+    <string name='status_ai_wait'>ה-AI עמוס</string>
     <string name='status_finishing'>מסיים…</string>
     <string name='action_start'>התחל הקלטה</string>
     <string name='action_stop'>סיים ישיבה</string>
@@ -40,6 +41,7 @@
     <string name='seg_processing'>מנתח את המקטע…</string>
     <string name='seg_failed'>המקטע לא נותח</string>
     <string name='seg_checking'>בודק את העובדות…</string>
+    <string name='seg_fast_title'>בדיקת עובדות מהירה</string>
     <string name='check_failed'>בדיקת העובדות לא הושלמה.</string>
     <string name='retry'>נסה שוב</string>
     <string name='label_insights'>תובנות</string>
@@ -110,6 +112,10 @@
     <string name='seg_30'>30 שנ׳</string>
     <string name='seg_60'>דקה</string>
     <string name='seg_120'>2 דק׳</string>
+    <string name='seg_5'>5 שנ׳</string>
+    <string name='seg_10'>10 שנ׳</string>
+    <string name='seg_15'>15 שנ׳</string>
+    <string name='seg_fast_warning'>5 עד 15 שניות: בדיקת עובדות מהירה בלבד, בלי נקודות מפתח ומשימות (הן יופיעו בסיכום בסוף). זה יוצר הרבה יותר קריאות API ועלול להגיע למגבלת הקצב של מפתח AI Studio חינמי.</string>
     <string name='sw_insights'>תובנות ותמלול מתוקן</string>
     <string name='sw_factcheck'>בדיקת עובדות</string>
     <string name='sw_search'>אימות מול חיפוש Google</string>

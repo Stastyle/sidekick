@@ -263,7 +263,7 @@ public class MeetingActivity extends Activity implements Analyzer.Listener, Segm
                 SegmentCards.bind(cards.get(i), s, this);
                 revs.set(i, s.rev);
             }
-            if (s.state != Meeting.NEW) visible++;
+            if (SegmentCards.shows(s)) visible++;
         }
         insightsNone.setVisibility(visible == 0 ? View.VISIBLE : View.GONE);
     }
