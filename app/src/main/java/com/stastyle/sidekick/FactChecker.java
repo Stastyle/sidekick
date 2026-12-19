@@ -44,8 +44,7 @@ final class FactChecker {
     /** Worker thread. The quick check of a fast segment; an empty result means there was nothing to check. */
     static Outcome fastCheck(final String key, final String model, final String language, final String earlier,
                              final String segment, boolean search) throws Gemini.ApiException {
-        return check((key + '
-' + model).hashCode(), search, System.currentTimeMillis(), true,
+        return check((key + '\n' + model).hashCode(), search, System.currentTimeMillis(), true,
                 s -> Gemini.fastCheck(key, model, language, earlier, segment, s));
     }
 

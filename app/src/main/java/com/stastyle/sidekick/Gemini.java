@@ -64,13 +64,9 @@ final class Gemini {
             + CHECK_FORMAT
             + "Use unverified whenever you are not sure or the fact may have changed recently. Write correction and explanation in {LANG}.";
 
-    private static final String FAST_PROMPT = "You are a live fact checker for a meeting. You receive the end of what was said before (EARLIER, for context only) and the NEW PART. Both come from automatic speech recognition and may contain recognition errors and mixed languages.
-
-"
+    private static final String FAST_PROMPT = "You are a live fact checker for a meeting. You receive the end of what was said before (EARLIER, for context only) and the NEW PART. Both come from automatic speech recognition and may contain recognition errors and mixed languages.\n\n"
             + "Find in the NEW PART only factual statements that can be checked against public knowledge (numbers, dates, prices, technical facts, facts about companies, people, products, laws, science or history), at most 3, and verify each one {HOW}. "
-            + "Use EARLIER only to understand a sentence that began before the new part; never check a statement that is wholly in EARLIER. Skip a sentence that is cut off at the end of the new part (it comes again with the next part). Skip opinions, plans, questions and private or internal information.
-
-"
+            + "Use EARLIER only to understand a sentence that began before the new part; never check a statement that is wholly in EARLIER. Skip a sentence that is cut off at the end of the new part (it comes again with the next part). Skip opinions, plans, questions and private or internal information.\n\n"
             + "Return ONLY a JSON array, with no markdown and no other text: one object per statement, with the keys claim (the statement as one standalone sentence, in the language that was spoken), verdict (one of: correct, incorrect, partly, unverified), correction (the accurate fact in one sentence, or an empty string when the verdict is correct) and explanation (one short sentence with the evidence). "
             + "Return [] when the new part has nothing to check. Use unverified when you cannot settle it. Write correction and explanation in {LANG}.";
 
@@ -156,15 +152,9 @@ final class Gemini {
      */
     static FactResult fastCheck(String key, String model, String language, String earlier, String segment, boolean search)
             throws ApiException {
-        String user = "Today is " + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".
-
-"
-                + "EARLIER (context only, do not check):
-" + (earlier == null || earlier.isEmpty() ? "(nothing yet)" : earlier)
-                + "
-
-NEW PART (check only this):
-" + segment;
+        String user = "Today is " + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".\n\n"
+                + "EARLIER (context only, do not check):\n" + (earlier == null || earlier.isEmpty() ? "(nothing yet)" : earlier)
+                + "\n\nNEW PART (check only this):\n" + segment;
         try {
             String system = FAST_PROMPT.replace("{HOW}", search ? "with Google Search" : "from your own knowledge")
                     .replace("{LANG}", language);
